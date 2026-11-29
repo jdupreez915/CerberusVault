@@ -309,5 +309,19 @@
       "social/2026-11-28/cover.jpg",
       "social/2026-11-28/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-11-29",
+    "format": "A",
+    "product": "instagram-comment-to-dm",
+    "hook": "Stop answering “LINK” comments tomorrow.",
+    "hook_type": "contrarian/myth-bust",
+    "debate_line": "“Check your DMs!” with no DM sent is worse than silence.",
+    "trend_pattern": "trend check skipped (vidIQ 0 credits until 8 Dec); reused proven comment-stack/chat-UI opener with a 'NO REPLY' stamp",
+    "files": [
+      "social/2026-11-29/video.mp4",
+      "social/2026-11-29/cover.jpg",
+      "social/2026-11-29/pin.jpg"
+    ]
   }
 ]

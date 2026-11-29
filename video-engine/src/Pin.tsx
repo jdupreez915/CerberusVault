@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['+$5 price or', '[cheaper ads]?'],
-  sub: 'What-if on one $39.99 order (profit per order)',
+  title: ['“LINK” comments:', 'reply [tomorrow]?'],
+  sub: '120 comments at 7 PM · time until they get the link',
   rows: [
-    {label: 'Today', value: '$10.13', note: 'after product, shipping, fees and ad cost', good: false},
-    {label: 'Ads 20% cheaper', value: '$12.93', note: '+$2.80 · ad cost per sale $14.00 → $11.20', good: false},
-    {label: 'Price +$5', value: '$14.80', note: '+$4.67 · $44.99, fees rise to $2.99', good: true},
-    {label: 'Both', value: '$17.60', note: '+$7.47 · if orders hold, test it first', good: true},
+    {label: 'Reply tomorrow 9 AM', value: '14 h wait', note: 'they forgot why they asked', good: false},
+    {label: 'Batch reply at 10 PM', value: '3 h wait', note: 'plus ~1 hour of copy-paste', good: false},
+    {label: '“Check your DMs!”', value: 'no link', note: 'a promise with nothing behind it', good: false},
+    {label: 'Auto-DM on keyword', value: 'seconds', note: 'private DM with the link · lead logged', good: true},
   ],
-  box: {kicker: 'BIGGEST SINGLE LIFT', value: '+$4.67', right: 'per order from a\n$5 price rise'},
-  footer: 'Store Profit OS · example figures',
+  box: {kicker: 'COMMENT → DM → LEAD', value: 'Seconds', right: 'link in their DMs,\nlead in your sheet'},
+  footer: 'Instagram Comment-to-DM Automation · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
