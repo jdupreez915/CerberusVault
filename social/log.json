@@ -323,5 +323,19 @@
       "social/2026-11-29/cover.jpg",
       "social/2026-11-29/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-11-30",
+    "format": "B",
+    "product": "ecom-operating-system",
+    "hook": "Watch a $12,000 month shrink.",
+    "hook_type": "visual pattern interrupt",
+    "debate_line": "Your Shopify dashboard can’t tell you if you made money.",
+    "trend_pattern": "trend check skipped (vidIQ 0 credits until 8 Dec); reused proven big-number-gets-stamped opener (sales dashboard card + BEFORE COSTS stamp) into a monthly P&L waterfall",
+    "files": [
+      "social/2026-11-30/video.mp4",
+      "social/2026-11-30/cover.jpg",
+      "social/2026-11-30/pin.jpg"
+    ]
   }
 ]

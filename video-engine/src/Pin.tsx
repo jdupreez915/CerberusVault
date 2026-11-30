@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['“LINK” comments:', 'reply [tomorrow]?'],
-  sub: '120 comments at 7 PM · time until they get the link',
+  title: ['$12,000 month.', 'You keep [$1,540].'],
+  sub: 'Where a month of sales actually goes',
   rows: [
-    {label: 'Reply tomorrow 9 AM', value: '14 h wait', note: 'they forgot why they asked', good: false},
-    {label: 'Batch reply at 10 PM', value: '3 h wait', note: 'plus ~1 hour of copy-paste', good: false},
-    {label: '“Check your DMs!”', value: 'no link', note: 'a promise with nothing behind it', good: false},
-    {label: 'Auto-DM on keyword', value: 'seconds', note: 'private DM with the link · lead logged', good: true},
+    {label: 'Product cost + shipping', value: '−$5,500', note: 'what the orders cost to fill', good: false},
+    {label: 'Ads', value: '−$3,600', note: 'the line most stores underestimate', good: false},
+    {label: 'Fees, refunds, apps', value: '−$1,360', note: 'small lines that add up', good: false},
+    {label: 'You keep', value: '$1,540', note: '12.8% of sales · check it weekly', good: true},
   ],
-  box: {kicker: 'COMMENT → DM → LEAD', value: 'Seconds', right: 'link in their DMs,\nlead in your sheet'},
-  footer: 'Instagram Comment-to-DM Automation · example figures',
+  box: {kicker: 'MONTHLY P&L', value: '12.8%', right: 'of sales is profit.\nKnow yours weekly.'},
+  footer: 'Ecom Operating System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
