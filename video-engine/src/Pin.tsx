@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['$12,000 month.', 'You keep [$1,540].'],
-  sub: 'Where a month of sales actually goes',
+  title: ['More ad spend.', '[Less profit.]'],
+  sub: 'Profit per day at 5 daily ad budgets',
   rows: [
-    {label: 'Product cost + shipping', value: '−$5,500', note: 'what the orders cost to fill', good: false},
-    {label: 'Ads', value: '−$3,600', note: 'the line most stores underestimate', good: false},
-    {label: 'Fees, refunds, apps', value: '−$1,360', note: 'small lines that add up', good: false},
-    {label: 'You keep', value: '$1,540', note: '12.8% of sales · check it weekly', good: true},
+    {label: '$50 a day', value: '+$28/day', note: 'ROAS 2.6 · room to grow', good: false},
+    {label: '$150 a day', value: '+$40/day', note: 'ROAS 2.1 · the peak', good: true},
+    {label: '$200 a day', value: '+$29/day', note: 'ROAS 1.9 · spending more, keeping less', good: false},
+    {label: '$300 a day', value: '+$8/day', note: 'ROAS 1.7 · double the spend, a fifth of the profit', good: false},
   ],
-  box: {kicker: 'MONTHLY P&L', value: '12.8%', right: 'of sales is profit.\nKnow yours weekly.'},
-  footer: 'Ecom Operating System · example figures',
+  box: {kicker: 'SWEET SPOT', value: '$150/day', right: 'ROAS falls as\nbudget grows.\nFind your peak.'},
+  footer: 'Ecom Command Center · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
