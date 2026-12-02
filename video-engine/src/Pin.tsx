@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['More ad spend.', '[Less profit.]'],
-  sub: 'Profit per day at 5 daily ad budgets',
+  title: ['Rebook creators', 'on [orders.]'],
+  sub: '3 creators · $350 each · tracked by code',
   rows: [
-    {label: '$50 a day', value: '+$28/day', note: 'ROAS 2.6 · room to grow', good: false},
-    {label: '$150 a day', value: '+$40/day', note: 'ROAS 2.1 · the peak', good: true},
-    {label: '$200 a day', value: '+$29/day', note: 'ROAS 1.9 · spending more, keeping less', good: false},
-    {label: '$300 a day', value: '+$8/day', note: 'ROAS 1.7 · double the spend, a fifth of the profit', good: false},
+    {label: '210K followers', value: 'DROP', note: '3 orders · 0.35x ROAS', good: false},
+    {label: '48K followers', value: 'TEST AGAIN', note: '9 orders · 1.06x ROAS', good: false},
+    {label: '9K followers', value: 'REBOOK', note: '26 orders · 3.07x ROAS · smallest account won', good: true},
+    {label: 'New creator · 14K', value: 'TESTING', note: 'code live · follow-up due Friday', good: false},
   ],
-  box: {kicker: 'SWEET SPOT', value: '$150/day', right: 'ROAS falls as\nbudget grows.\nFind your peak.'},
-  footer: 'Ecom Command Center · example figures',
+  box: {kicker: 'VERDICT', value: 'REBOOK', right: 'Judge the deal by\ncode uses, not\nfollower count.'},
+  footer: 'Influencer & UGC Outreach CRM · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

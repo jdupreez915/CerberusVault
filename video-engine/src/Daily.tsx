@@ -1,9 +1,9 @@
 /**
- * DAILY VIDEO — 2026-12-01 · format C (product demo) · Ecom Command Center — the ad budget simulator (Store Profit OS inside the bundle).
- * Idea (example figures): $39.99 sale leaves $24.13 before ads. ROAS falls as daily budget grows:
- *   $50 @2.6 → +$28/day · $100 @2.25 → +$36 · $150 @2.1 → +$40 (peak) · $200 @1.9 → +$29 · $300 @1.7 → +$8.
- * Timeline (s): 0 hook + sim card at $300 · 0.9 slider snaps to $150, profit flips green · 2.5 chart panel, slider sweeps,
- *               3D columns grow · 6.2 "then drops" recolour · 6.6 ROAS badge + punch-in · 8.4 debate · 10.4 payoff (3D ring) · 12.6 end · 15.0.
+ * DAILY VIDEO — 2026-12-02 · format A (three rows) · Influencer & UGC Outreach CRM.
+ * Idea (example figures): three creators, $350 each, tracked by code. AOV ~$41.33.
+ *       210K followers → 3 orders, 0.35x ROAS ✗ DROP · 48K → 9 orders, 1.06x ✗ TEST AGAIN · 9K → 26 orders, 3.07x ✓ REBOOK.
+ * Timeline (s): 0 hook + creator card · 0.35 red "3 ORDERS" stamp · 1.2 "paid $350" tag · 2.6 lanes · 2.9 order bars grow (3D)
+ *               · 5.3 verdicts · 6.8 punch-in + badge · 8.2 debate bubble · 10.4 payoff (REBOOK, 3D ring) · 12.6 end card · 15.0 end.
  */
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from './brand';
@@ -12,148 +12,131 @@ import {BeatCaption} from './components/BeatCaption';
 import {CommentBubble} from './components/CommentBubble';
 import {EndCard} from './components/EndCard';
 import {ExampleLabel} from './components/ExampleLabel';
-import {Canvas3D, Drifters, PayoffRing} from './components/Lanes3D';
+import {Canvas3D, Bars3D, Drifters, PayoffRing, type Lane3D} from './components/Lanes3D';
 import {backOut, clamp, easeOut} from './components/anim';
 
 export const DAILY_SECONDS = 15;
 
 // ---------------- CONFIG (edit per day) ----------------
 const CONFIG = {
-  hook: ['[$150] a day', 'beats $300', 'a day.'],
-  cols: [
-    {budget: '$50', roas: '2.6', profit: 28},
-    {budget: '$100', roas: '2.25', profit: 36},
-    {budget: '$150', roas: '2.1', profit: 40},
-    {budget: '$200', roas: '1.9', profit: 29},
-    {budget: '$300', roas: '1.7', profit: 8},
+  showExampleLabel: true,
+  hook: ['Stop rebooking', 'your [biggest]', 'creator.'],
+  quote: {slashAt: 0.1, tagAt: 1.2, tag: 'paid $350 · 0.35x ROAS'},
+  creator: {u: '@big.account', followers: '210K', stats: [['Followers', '210K'], ['Avg views', '64K'], ['Code uses', '3']]},
+  stamp: '3 ORDERS',
+  sub: '3 creators · $350 each · tracked by code (example)',
+  scaleMax: 28,
+  rows: [
+    {label: '210K FOLLOWERS', value: 3, running: (p: number) => `${Math.round(3 * p)} orders`, result: '✗ DROP', good: false, tag: '3 orders · 0.35x ROAS'},
+    {label: '48K FOLLOWERS', value: 9, running: (p: number) => `${Math.round(9 * p)} orders`, result: '✗ TEST AGAIN', good: false, tag: '9 orders · 1.06x ROAS'},
+    {label: '9K FOLLOWERS', value: 26, running: (p: number) => `${Math.round(26 * p)} orders`, result: '✓ REBOOK', good: true, tag: '26 orders · 3.07x ROAS'},
   ],
-  peak: 2,
+  trackNote: 'orders from their code',
+  focusRow: 2, badge: 'SMALLEST ACCOUNT · MOST ORDERS',
   captions: [
-    {at: 2.5, text: 'Same store. [5 budgets]'}, {at: 4.6, text: 'Profit [climbs]…'}, {at: 6.2, text: '…then [drops]'},
-    {at: 8.4, text: '[Hot] take:'}, {at: 10.4, text: 'Find your [peak]'},
+    {at: 2.5, text: 'Same [$350] each'}, {at: 5.3, text: 'Two [flops]'}, {at: 6.8, text: 'The [winner]'},
+    {at: 8.2, text: '[Hot] take:'}, {at: 10.4, text: 'Rebook on [orders]'},
   ],
-  debate: 'Doubling your ad budget\nrarely [doubles your profit.]',
-  end: {line1: 'Scale to the peak,', line2: 'not the max.', product: 'Ecom Command Center', pillSize: 42},
-  t: {panel: 2.5, sweep0: 2.9, sweep1: 6.0, drop: 6.2, badge: 6.6, debate: 8.4, payoff: 10.4, end: 12.6},
+  debate: 'Follower count is the\n[worst way] to pick\nwho to rebook.',
+  payoff: {kicker: 'VERDICT · FROM CODE USES', value: 'REBOOK', formula: '9K-follower creator · $350 paid\n26 orders · 3.07x ROAS', note: 'example · Influencer & UGC CRM'},
+  end: {line1: 'Rebook on orders.', line2: 'Not followers.', product: 'Influencer & UGC CRM', pillSize: 40},
+  t: {bars: 2.9, barGap: 0.7, results: 5.3, resultGap: 0.35, focus: 6.8, debate: 8.2, payoff: 10.4, end: 12.6},
 };
 // --------------------------------------------------------
 
-const ZERO_Y = 1075, PX_PER = 11, COL_X = [190, 355, 520, 685, 850], COL_W = 104;
-const px = (x: number, y: number): [number, number, number] => [x - 540, 960 - y, 0];
-const sliderX = (t: number) => {
-  const p = clamp((t - CONFIG.t.sweep0) / (CONFIG.t.sweep1 - CONFIG.t.sweep0));
-  const f = p * 4; const i = Math.min(3, Math.floor(f)); const k = easeOut((f - i) / 0.7);
-  return COL_X[i] + (COL_X[i + 1] - COL_X[i]) * k;
-};
-const colStart = (i: number) => CONFIG.t.sweep0 + (i * (CONFIG.t.sweep1 - CONFIG.t.sweep0)) / 4 + 0.15;
-const colColor = (i: number, t: number) => {
-  if (t < CONFIG.t.drop) return C.white;
-  if (i === CONFIG.peak) return C.green;
-  return i > CONFIG.peak ? C.red : '#8d8480';
-};
+const TOP = [640, 900, 1160]; const LANE_H = 220; const TRACK_X = 106; const TRACK_W = 828;
 
-/** Real 3D columns, one per budget level, standing on the HTML zero line. */
-const Columns3D: React.FC = () => {
-  const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps;
-  return (<>{CONFIG.cols.map((c, i) => {
-    const p = easeOut((t - colStart(i)) / 0.6); if (p <= 0) return null;
-    const h = Math.max(2, c.profit * PX_PER * p); const col = colColor(i, t);
-    const pop = t >= CONFIG.t.drop ? 1 + 0.18 * (1 - clamp((t - CONFIG.t.drop - i * 0.06) / 0.4)) : 1;
-    const [x, y] = px(COL_X[i], ZERO_Y - h / 2);
-    return (<mesh key={i} position={[x, y, 0]} rotation={[0.22, -0.55 + 0.08 * Math.sin(t * 1.4 + i), 0]} scale={[pop, 1, pop]}>
-      <boxGeometry args={[COL_W * 0.78, h, COL_W * 0.78]} />
-      <meshStandardMaterial color={col} emissive={col} emissiveIntensity={t >= CONFIG.t.drop ? 0.22 : 0.05} metalness={0.35} roughness={0.3} />
-    </mesh>);
-  })}</>);
-};
-
-/** Hook visual, readable on frame 1: the sim at $300/day; at 0.9 s the slider snaps to $150 and profit flips green. */
-const SimCard: React.FC<{t: number}> = ({t}) => {
-  const out = clamp((t - 2.15) / 0.3); if (out >= 1) return null;
-  const snap = easeOut((t - 0.9) / 0.35); const hit = t >= 0.9;
-  const hx = 780 - (780 - 390) * snap; // handle x inside card
+/** Hook visual: a big creator's deal card readable from frame 1; a red "3 ORDERS" stamp slams on, then a "paid $350" tag pops. */
+const QuoteCard: React.FC<{t: number}> = ({t}) => {
+  const out = clamp((t - 2.2) / 0.3); if (out >= 1) return null;
+  const q = CONFIG.quote; const sl = backOut((t - q.slashAt - 0.25) / 0.25); const tg = t >= q.tagAt ? backOut((t - q.tagAt) / 0.3) : 0;
+  const on = t >= q.slashAt + 0.25; const cr = CONFIG.creator;
   return (
-    <div style={{position: 'absolute', left: 70, top: 640, width: 900, zIndex: 20, opacity: 1 - out, transform: `translateY(${out * 40}px) scale(${hit && t < 1.4 ? 1 + 0.04 * (1 - clamp((t - 0.9) / 0.5)) : 1})`}}>
-      <div style={{borderRadius: 32, background: C.panel, border: `3px solid ${hit ? C.green : C.line}`, padding: '34px 40px 40px'}}>
-        <div style={{fontSize: 30, fontWeight: 800, letterSpacing: 3, color: C.muted}}>AD BUDGET SIM</div>
-        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 14}}>
-          <div style={{fontSize: 46, fontWeight: 800}}>Daily ad budget</div>
-          <div style={{fontSize: 76, fontWeight: 900, letterSpacing: -2, fontVariantNumeric: 'tabular-nums'}}>{hit && snap > 0.5 ? '$150' : '$300'}</div>
+    <div style={{position: 'absolute', inset: 0, zIndex: 20, opacity: 1 - out}}>
+      <div style={{position: 'absolute', left: 110, top: 600, width: 860, height: 520, borderRadius: 40, background: '#1c1918', border: `4px solid ${on ? C.red : C.line}`,
+        boxShadow: on ? '0 0 70px rgba(229,56,59,.35)' : '0 20px 40px rgba(0,0,0,.5)'}}>
+        <div style={{position: 'absolute', left: 44, top: 36, fontSize: 32, fontWeight: 800, letterSpacing: 3, color: C.muted}}>CREATOR DEAL</div>
+        <div style={{position: 'absolute', left: 44, top: 100, display: 'flex', alignItems: 'center', gap: 26}}>
+          <div style={{width: 120, height: 120, borderRadius: 60, background: `linear-gradient(135deg, ${C.red}, #5c5552)`, border: `5px solid ${C.white}`}} />
+          <div><div style={{fontSize: 58, fontWeight: 900, letterSpacing: -1}}>{cr.u}</div>
+            <div style={{fontSize: 34, fontWeight: 700, color: C.muted}}>{cr.followers} followers</div></div>
         </div>
-        <div style={{position: 'relative', height: 60, marginTop: 10}}>
-          <div style={{position: 'absolute', left: 0, right: 0, top: 24, height: 12, borderRadius: 6, background: C.line}} />
-          <div style={{position: 'absolute', left: 0, width: hx, top: 24, height: 12, borderRadius: 6, background: hit ? C.green : C.white}} />
-          <div style={{position: 'absolute', left: hx - 30, top: 0, width: 60, height: 60, borderRadius: '50%', background: C.white, boxShadow: '0 4px 20px rgba(0,0,0,.6)'}} />
-        </div>
-        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 26}}>
-          <div style={{fontSize: 46, fontWeight: 800}}>Profit per day</div>
-          <div style={{fontSize: 110, fontWeight: 900, letterSpacing: -4, color: hit && snap > 0.5 ? C.green : C.red, fontVariantNumeric: 'tabular-nums',
-            transform: `scale(${hit && snap > 0.5 ? 1 + 0.15 * (1 - clamp((t - 1.1) / 0.3)) : 1})`, transformOrigin: '100% 50%'}}>{hit && snap > 0.5 ? '+$40' : '+$8'}</div>
-        </div>
+        {cr.stats.map(([k, v], i) => (
+          <div key={i} style={{position: 'absolute', left: 44 + i * 262, top: 280, width: 240, height: 150, borderRadius: 24, background: '#262120', textAlign: 'center', paddingTop: 22,
+            border: i === 2 && on ? `3px solid ${C.red}` : '3px solid transparent'}}>
+            <div style={{fontSize: 28, fontWeight: 700, color: C.muted}}>{k}</div>
+            <div style={{fontSize: 64, fontWeight: 900, color: i === 2 && on ? C.red : C.white}}>{v}</div>
+          </div>
+        ))}
+        <div style={{position: 'absolute', left: 44, top: 452, fontSize: 32, fontWeight: 800, color: '#cfc7c1'}}>Rebook for another $350?</div>
+        {on && <div style={{position: 'absolute', right: 26, top: 22, fontSize: 50, fontWeight: 900, color: C.red, border: `6px solid ${C.red}`, borderRadius: 16,
+          padding: '8px 20px', transform: `rotate(7deg) scale(${0.6 + 0.4 * sl})`, background: 'rgba(10,9,9,.88)', letterSpacing: 2}}>{CONFIG.stamp}</div>}
       </div>
+      {t >= q.tagAt && (
+        <div style={{position: 'absolute', left: 300, top: 1080, zIndex: 25, fontSize: 56, fontWeight: 900, color: C.bg, background: C.white, whiteSpace: 'nowrap',
+          borderRadius: 20, padding: '12px 30px', transform: `rotate(-5deg) scale(${tg})`, boxShadow: '0 20px 60px rgba(0,0,0,.6)'}}>{q.tag}</div>
+      )}
     </div>
   );
 };
 
 export const Daily: React.FC = () => {
   const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps; const T = CONFIG.t;
-  const zoom = t >= T.badge && t < T.debate ? 1 + 0.07 * easeOut((t - T.badge) / 0.35) : (t >= T.drop && t < T.badge ? 1 + 0.03 * easeOut((t - T.drop) / 0.3) : 1);
-  const panelIn = backOut((t - T.panel) / 0.35);
-  const panelOut = t >= T.payoff ? easeOut((t - T.payoff) / 0.3) : 0;
-  const showPanel = t >= T.panel && panelOut < 1;
-  const sx = sliderX(t);
+  const focus = t >= T.focus && t < T.debate;
+  const zoom = focus ? 1 + 0.07 * easeOut((t - T.focus) / 0.35) : (t < 2.5 ? 1 + 0.05 * easeOut((t - CONFIG.quote.slashAt - 0.25) / 0.4) : 1);
+  const out = t >= T.payoff ? easeOut((t - T.payoff) / 0.4) : 0;
+  const lanesIn = t >= 2.6;
+  const lanes3d: Lane3D[] = CONFIG.rows.map((r, i) => ({y: TOP[i] + LANE_H - 26 - 18, fromX: TRACK_X, maxW: TRACK_W, value: r.value, scaleMax: CONFIG.scaleMax,
+    startS: T.bars + i * T.barGap, resultS: T.results + i * T.resultGap, good: r.good}));
   return (
     <AbsoluteFill style={{background: C.bg, fontFamily: FONT, color: C.white}}>
-      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '780px 900px'}}>
-        <Canvas3D zIndex={1}><Drifters /></Canvas3D>
-        <ExampleLabel dim={t >= T.debate && t < T.payoff} />
-        <Hook lines={CONFIG.hook} />
-        <SimCard t={t} />
+      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: focus ? '540px 1150px' : '540px 800px'}}>
+        {CONFIG.showExampleLabel && <ExampleLabel dim={t >= T.debate && t < T.payoff} />}
+        <Hook lines={CONFIG.hook} size={100} />
+        <QuoteCard t={t} />
         <BeatCaption beats={CONFIG.captions} until={T.end} />
-        {showPanel && (
-          <div style={{position: 'absolute', left: 70, top: 440, width: 900, height: 830, borderRadius: 32, background: C.panel, border: `3px solid ${C.line}`, zIndex: 5,
-            opacity: clamp((t - T.panel) / 0.15) * (1 - panelOut), transform: `translateX(${(1 - panelIn) * 300}px)`}}>
-            {t < T.badge ? (
-              <div style={{position: 'absolute', left: 36, top: 26, fontSize: 30, fontWeight: 800, letterSpacing: 3, color: C.muted}}>PROFIT PER DAY · BY AD BUDGET</div>
-            ) : (
-              <div style={{position: 'absolute', left: 30, top: 16, fontSize: 38, fontWeight: 900, color: C.white, background: C.red, padding: '8px 22px', borderRadius: 14,
-                transform: `scale(${backOut((t - T.badge) / 0.3)}) rotate(-2deg)`, transformOrigin: '0 50%'}}>▼ ROAS drops as budget grows</div>
-            )}
-          </div>
+        <div style={{position: 'absolute', left: 70, top: 470, width: 900, fontSize: 40, fontWeight: 600, color: '#b9b0aa', zIndex: 20,
+          opacity: t >= 2.6 && t < T.results ? clamp((t - 2.6) / 0.2) : 0}}>{CONFIG.sub}</div>
+        {lanesIn && CONFIG.rows.map((r, i) => {
+          const inK = backOut((t - 2.6 - i * 0.1) / 0.35);
+          const st = T.bars + i * T.barGap, rt = T.results + i * T.resultGap, p = easeOut((t - st) / 0.7), done = t >= rt;
+          const shake = done && !r.good ? Math.sin((t - rt) * 60) * 10 * (1 - clamp((t - rt) / 0.35)) : 0;
+          const dim = focus && i !== CONFIG.focusRow ? 0.35 : 1;
+          return (
+            <div key={i} style={{position: 'absolute', left: 70, top: TOP[i], width: 900, height: LANE_H, borderRadius: 28, zIndex: 5,
+              background: done ? (r.good ? '#101a13' : '#1f1112') : C.panel, border: `3px solid ${done ? (r.good ? C.green : C.red) : C.line}`,
+              boxShadow: done && r.good ? `0 0 ${40 + 20 * Math.sin(t * 6)}px rgba(94,227,143,.45)` : 'none',
+              opacity: (1 - out) * dim * clamp((t - 2.6 - i * 0.1) / 0.15), transform: `translateX(${shake + (1 - inK) * 160}px) translateY(${out * 120}px)`}}>
+              <div style={{position: 'absolute', left: 36, top: 30, fontSize: 48, fontWeight: 900, letterSpacing: -1}}>{r.label}</div>
+              <div style={{position: 'absolute', right: 36, top: 26, fontSize: 52, fontWeight: 800, fontVariantNumeric: 'tabular-nums',
+                color: done ? (r.good ? C.green : C.red) : C.white}}>{t < st ? '' : done ? r.result : r.running(p)}</div>
+              <div style={{position: 'absolute', left: 36, top: 100, fontSize: 32, fontWeight: 700, color: done ? '#cfc7c1' : C.muted}}>{done ? r.tag : CONFIG.trackNote}</div>
+              <div style={{position: 'absolute', left: 36, right: 36, bottom: 26, height: 36, borderRadius: 18, background: '#262120'}} />
+            </div>
+          );
+        })}
+        <Canvas3D zIndex={10} opacity={1 - out}>
+          <Drifters />
+          <Bars3D lanes={lanes3d.filter((l) => t >= l.startS)} />
+        </Canvas3D>
+        {focus && t >= T.focus + 0.15 && (
+          <div style={{position: 'absolute', left: 140, top: 1088, zIndex: 30, fontSize: 44, fontWeight: 900, background: C.red, padding: '14px 26px', borderRadius: 16,
+            transform: `rotate(-4deg) scale(${backOut((t - T.focus - 0.15) / 0.25)})`, boxShadow: '0 0 50px rgba(229,56,59,.5)'}}>{CONFIG.badge}</div>
         )}
-        {showPanel && (
-          <div style={{position: 'absolute', inset: 0, zIndex: 12, opacity: 1 - panelOut, transform: `translateX(${(1 - panelIn) * 300}px)`}}>
-            <div style={{position: 'absolute', left: 110, width: 820, top: ZERO_Y, height: 4, background: C.line}} />
-            {CONFIG.cols.map((c, i) => {
-              const s = colStart(i); const on = t >= s; const p = easeOut((t - s) / 0.6);
-              const col = colColor(i, t);
-              return (<div key={i}>
-                {on && <div style={{position: 'absolute', left: COL_X[i] - 80, width: 160, top: ZERO_Y - c.profit * PX_PER * p - 92, textAlign: 'center', fontSize: 50, fontWeight: 900,
-                  color: t >= T.drop ? col : C.white, opacity: clamp((t - s) / 0.15), fontVariantNumeric: 'tabular-nums'}}>+${Math.round(c.profit * p)}</div>}
-                <div style={{position: 'absolute', left: COL_X[i] - 80, width: 160, top: ZERO_Y + 18, textAlign: 'center', fontSize: 44, fontWeight: 900,
-                  color: Math.abs(sx - COL_X[i]) < 40 && t < T.sweep1 + 0.3 ? C.red : C.white}}>{c.budget}</div>
-                <div style={{position: 'absolute', left: COL_X[i] - 80, width: 160, top: ZERO_Y + 72, textAlign: 'center', fontSize: 26, fontWeight: 700, color: C.muted}}>ROAS {c.roas}</div>
-              </div>);
-            })}
-            {/* slider under the chart */}
-            <div style={{position: 'absolute', left: COL_X[0], width: COL_X[4] - COL_X[0], top: 1220, height: 10, borderRadius: 5, background: C.line}} />
-            <div style={{position: 'absolute', left: COL_X[0], width: sx - COL_X[0], top: 1220, height: 10, borderRadius: 5, background: C.white}} />
-            <div style={{position: 'absolute', left: sx - 24, top: 1201, width: 48, height: 48, borderRadius: '50%', background: C.white, boxShadow: '0 4px 18px rgba(0,0,0,.6)'}} />
-          </div>
-        )}
-        {showPanel && <Canvas3D zIndex={10} opacity={1 - panelOut}><Columns3D /></Canvas3D>}
         <CommentBubble text={CONFIG.debate} fromS={T.debate} toS={T.payoff} />
         {t >= T.payoff + 0.1 && t < T.end && (<>
-          <Canvas3D zIndex={25}><PayoffRing cx={540} cy={760} fromS={T.payoff + 0.1} toS={T.end} r={300} /></Canvas3D>
-          <div style={{position: 'absolute', left: 70, top: 440, width: 900, height: 780, borderRadius: 36, background: 'rgba(16,26,19,.88)', border: `4px solid ${C.green}`,
-            boxShadow: '0 0 80px rgba(94,227,143,.35)', textAlign: 'center', paddingTop: 44, zIndex: 30, opacity: clamp((t - T.payoff - 0.1) / 0.2),
+          <Canvas3D zIndex={25}><PayoffRing cx={540} cy={880} fromS={T.payoff + 0.1} toS={T.end} r={360} /></Canvas3D>
+          <div style={{position: 'absolute', left: 70, top: 560, width: 900, height: 660, borderRadius: 36, background: 'rgba(16,26,19,.86)', border: `4px solid ${C.green}`,
+            boxShadow: '0 0 80px rgba(94,227,143,.35)', textAlign: 'center', paddingTop: 56, zIndex: 30, opacity: clamp((t - T.payoff - 0.1) / 0.2),
             transform: `scale(${0.9 + 0.1 * backOut((t - T.payoff - 0.1) / 0.3)})`}}>
-            <div style={{fontSize: 36, fontWeight: 800, letterSpacing: 4, color: C.green}}>SWEET SPOT · EXAMPLE</div>
-            <div style={{fontSize: 170, fontWeight: 900, letterSpacing: -7, lineHeight: 1.05, marginTop: 20, textShadow: '0 0 40px rgba(94,227,143,.4)'}}>$150<span style={{fontSize: 70, letterSpacing: -2}}>/day</span></div>
-            <div style={{fontSize: 64, fontWeight: 900, color: C.green, marginTop: 6}}>+$40 profit a day</div>
-            {t >= T.payoff + 0.8 && <div style={{display: 'inline-block', marginTop: 40, fontSize: 46, fontWeight: 900, background: C.white, color: C.bg, padding: '14px 28px', borderRadius: 16,
-              transform: `rotate(-3deg) scale(${backOut((t - T.payoff - 0.8) / 0.25)})`}}>$300/day → only +$8</div>}
-            {t >= T.payoff + 1.4 && <div style={{marginTop: 40, fontSize: 34, fontWeight: 800, color: '#cfc7c1', opacity: clamp((t - T.payoff - 1.4) / 0.2)}}>Ad budget sim · Store Profit OS</div>}
+            <div style={{fontSize: 42, fontWeight: 800, letterSpacing: 4, color: C.green}}>{CONFIG.payoff.kicker}</div>
+            <div style={{fontSize: 170, fontWeight: 900, letterSpacing: -5, color: C.green, lineHeight: 1, marginTop: 10, fontVariantNumeric: 'tabular-nums'}}>
+              {CONFIG.payoff.value}</div>
+            <div style={{fontSize: 36, fontWeight: 700, color: '#cfc7c1', marginTop: 26, whiteSpace: 'pre-line', lineHeight: 1.35}}>{CONFIG.payoff.formula}</div>
+            {t >= T.payoff + 1.0 && (
+              <div style={{display: 'inline-block', marginTop: 30, background: '#0a0909', border: `3px solid ${C.green}`, borderRadius: 999, padding: '14px 34px',
+                fontSize: 40, fontWeight: 800, color: C.green, transform: `scale(${backOut((t - T.payoff - 1.0) / 0.3)})`}}>{CONFIG.payoff.note}</div>
+            )}
           </div>
         </>)}
       </AbsoluteFill>
