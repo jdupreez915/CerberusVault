@@ -375,5 +375,30 @@
       "social/2026-12-02/cover.jpg",
       "social/2026-12-02/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-03",
+    "format": "B",
+    "product": "ad-creative-testing-system",
+    "hook": "Store owners testing ads: where a 62 comes from.",
+    "hook_type": "identity call-out",
+    "debate_line": "Killing an ad that scores 62 is lazy testing.",
+    "trend_pattern": "trend check skipped (vidIQ 0 credits until 8 Dec); used in-house pattern: frame-1 score card (big number) then a running-total breakdown that reveals the weak link",
+    "strategy": {
+      "pain": "Killing whole ads on one blended number without knowing which funnel stage (hook, hold, click, convert) is actually broken",
+      "hooks": {
+        "identity": "Store owners testing ads: where a 62 comes from.",
+        "answer_first": "62/100. ITERATE. Here's the maths.",
+        "contrarian": "Don't kill an ad at 62.",
+        "pattern_interrupt": "This ad just scored 62. Watch."
+      },
+      "maths": "HOOK 22/30 + HOLD 17/25 + CLICK 7/25 + CONVERT 16/20 = 62 -> ITERATE (example figures)",
+      "three_d": "Bars3D per funnel part (green/red) + Drifters low-poly shapes + PayoffRing behind ITERATE"
+    },
+    "files": [
+      "social/2026-12-03/video.mp4",
+      "social/2026-12-03/cover.jpg",
+      "social/2026-12-03/pin.jpg"
+    ]
   }
 ]
