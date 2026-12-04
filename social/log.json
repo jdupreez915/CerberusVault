@@ -400,5 +400,26 @@
       "social/2026-12-03/cover.jpg",
       "social/2026-12-03/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-04",
+    "format": "C",
+    "product": "supplier-sourcing-system",
+    "hook": "Cheapest quote. Most expensive unit.",
+    "hook_type": "answer-first/curiosity",
+    "hooks_considered": [
+      "Shopify owners comparing supplier quotes: (identity)",
+      "Cheapest quote. Most expensive unit. (answer-first)",
+      "Stop sorting suppliers by price. (contrarian)",
+      "Watch this supplier list flip. (visual interrupt)"
+    ],
+    "debate_line": "The unit price is the least useful number on a supplier quote.",
+    "trend_pattern": "trend check skipped (vidIQ 0 credits until 8 Dec); used in-house pattern: ranked list that re-sorts itself (rank-flip reveal)",
+    "three_d": "3D cost-stack segments per supplier row (product/shipping/duty/fees) growing and swapping with the re-sort; drifting low-poly shapes; spinning ring behind the $7.31 payoff",
+    "files": {
+      "video.mp4": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-04/video.mp4",
+      "cover.jpg": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-04/cover.jpg",
+      "pin.jpg": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-04/pin.jpg"
+    }
   }
 ]
