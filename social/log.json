@@ -421,5 +421,19 @@
       "cover.jpg": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-04/cover.jpg",
       "pin.jpg": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-04/pin.jpg"
     }
+  },
+  {
+    "date": "2026-12-05",
+    "format": "A",
+    "product": "store-profit-os",
+    "hook": "Store owners planning a 20% off sale:",
+    "hook_type": "identity call-out",
+    "debate_line": "20% off isn’t generous. It’s 74% of your profit.",
+    "trend_pattern": "trend check skipped (vidIQ out of credits); used price-tag slash + three-lane what-if, seasonal holiday-sale angle",
+    "files": [
+      "social/2026-12-05/video.mp4",
+      "social/2026-12-05/cover.jpg",
+      "social/2026-12-05/pin.jpg"
+    ]
   }
 ]
