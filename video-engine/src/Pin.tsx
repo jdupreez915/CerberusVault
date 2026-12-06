@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Planning a holiday sale?', '[20% off] = 74% less profit.'],
-  sub: '$39.99 product · same $14 ad cost per order',
+  title: ['Judge creators', 'by [codes], not views'],
+  sub: 'One creator post (48.2K views) · the real maths',
   rows: [
-    {label: 'Full price · $39.99', value: '$10.13', note: 'profit per order (baseline)', tone: 'mid'},
-    {label: '10% off · $35.99', value: '$6.40', note: '159 orders to match 100 at full price', tone: 'good'},
-    {label: '20% off · $31.99', value: '$2.66', note: '381 orders to match 100 at full price', tone: 'bad'},
-    {label: '30% off · $27.99', value: '−$1.07', note: 'loses money on every order', tone: 'bad'},
+    {label: 'Creator fee · 1 Reel', value: '−$250', note: 'the number everyone remembers', tone: 'bad'},
+    {label: 'Free product + shipping', value: '−$30', note: 'part of the real cost too', tone: 'bad'},
+    {label: 'Real cost', value: '$280', note: 'fee + product + shipping', tone: 'bad'},
+    {label: 'Code orders · 26 × $33.06', value: '+$860', note: 'the only number that pays', tone: 'good'},
   ],
-  box: {kicker: 'BEFORE YOU PICK A DISCOUNT', value: 'RUN THE WHAT-IF', right: 'profit = price − product − shipping − fees − ads'},
-  footer: 'Store Profit OS · example figures',
+  box: {kicker: 'VERDICT · 3.07x ROAS', value: 'REBOOK', right: '$860 ÷ $280\n= 3.07x ROAS.\nViews: not in it.'},
+  footer: 'Influencer & UGC Outreach CRM · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
@@ -25,20 +25,20 @@ export const Pin: React.FC = () => (
     <div style={{position: 'absolute', left: 60, top: 120, width: 880, fontSize: 76, fontWeight: 900, lineHeight: 1.05, letterSpacing: -3}}>{PIN.title.map((l, i) => <div key={i}>{red(l)}</div>)}</div>
     <div style={{position: 'absolute', left: 60, top: 345, fontSize: 34, fontWeight: 600, color: '#b9b0aa'}}>{PIN.sub}</div>
     {PIN.rows.map((r, i) => {
-      const bad = r.tone === 'bad';
+      const bad = r.tone === 'bad'; const good = r.tone === 'good';
       return (
         <div key={i} style={{position: 'absolute', left: 60, top: 425 + i * 140, width: 880, height: 124, borderRadius: 24, padding: '18px 30px',
-          border: `3px solid ${bad ? C.red : C.line}`, background: bad ? 'rgba(48,16,17,.95)' : C.panel, boxShadow: bad ? '0 0 50px rgba(229,56,59,.3)' : 'none'}}>
+          border: `3px solid ${good ? C.green : C.line}`, background: good ? 'rgba(16,40,24,.95)' : C.panel, boxShadow: good ? '0 0 50px rgba(94,227,143,.3)' : 'none'}}>
           <div style={{fontSize: 40, fontWeight: 900}}>{r.label}</div>
           <div style={{position: 'absolute', right: 30, top: 20, fontSize: 42, fontWeight: 800, color: bad ? C.red : r.tone === 'mid' ? C.white : C.green}}>{r.value}</div>
-          <div style={{fontSize: 26, fontWeight: 700, color: bad ? '#f0a3a4' : C.muted, marginTop: 4}}>{r.note}</div>
+          <div style={{fontSize: 26, fontWeight: 700, color: good ? '#a8f0c2' : C.muted, marginTop: 4}}>{r.note}</div>
         </div>
       );
     })}
     <div style={{position: 'absolute', left: 60, top: 1015, width: 880, height: 240, borderRadius: 28, background: C.white, color: C.bg, padding: '34px 40px'}}>
       <div style={{fontSize: 34, fontWeight: 800, letterSpacing: 3, color: '#5c5552'}}>{PIN.box.kicker}</div>
-      <div style={{fontSize: 70, fontWeight: 900, letterSpacing: -3, lineHeight: 1.15, color: '#1c9a4f'}}>{PIN.box.value}</div>
-      <div style={{position: 'absolute', left: 40, bottom: 34, fontSize: 30, fontWeight: 700, textAlign: 'left', color: '#5c5552', lineHeight: 1.3, whiteSpace: 'pre-line'}}>{PIN.box.right}</div>
+      <div style={{fontSize: 110, fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, color: '#1c9a4f'}}>{PIN.box.value}</div>
+      <div style={{position: 'absolute', right: 40, top: 70, fontSize: 34, fontWeight: 700, textAlign: 'right', color: '#5c5552', lineHeight: 1.3, whiteSpace: 'pre-line'}}>{PIN.box.right}</div>
     </div>
     <div style={{position: 'absolute', left: 60, right: 60, bottom: 60, borderTop: `2px solid ${C.line}`, paddingTop: 28, display: 'flex', alignItems: 'center', gap: 22}}>
       <Logo width={84} />
