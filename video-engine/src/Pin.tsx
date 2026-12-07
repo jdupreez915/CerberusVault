@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Judge creators', 'by [codes], not views'],
-  sub: 'One creator post (48.2K views) · the real maths',
+  title: ['Your whole store week', 'in [10 minutes]'],
+  sub: 'The Monday check-in · 4 inputs, 1 scorecard',
   rows: [
-    {label: 'Creator fee · 1 Reel', value: '−$250', note: 'the number everyone remembers', tone: 'bad'},
-    {label: 'Free product + shipping', value: '−$30', note: 'part of the real cost too', tone: 'bad'},
-    {label: 'Real cost', value: '$280', note: 'fee + product + shipping', tone: 'bad'},
-    {label: 'Code orders · 26 × $33.06', value: '+$860', note: 'the only number that pays', tone: 'good'},
+    {label: 'Orders · paste from Shopify', value: '142 · $5,680', note: 'step 1 of 4', tone: 'mid'},
+    {label: 'Ad spend · last 7 days', value: '−$1,450', note: 'step 2 of 4', tone: 'bad'},
+    {label: 'Stock count · 3 SKUs', value: '1 flag', note: 'hoodie: 9 days left → reorder', tone: 'bad'},
+    {label: 'Cash in bank', value: '$7,900', note: 'step 4 of 4 · done in 8:13', tone: 'good'},
   ],
-  box: {kicker: 'VERDICT · 3.07x ROAS', value: 'REBOOK', right: '$860 ÷ $280\n= 3.07x ROAS.\nViews: not in it.'},
-  footer: 'Influencer & UGC Outreach CRM · example figures',
+  box: {kicker: 'WEEK 49 · PROFIT', value: '$1,240', right: 'Sales $5,680\n− all costs $4,440\n= what the week made'},
+  footer: 'Ecom Operating System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

@@ -449,5 +449,19 @@
    "social/2026-12-06/cover.jpg",
    "social/2026-12-06/pin.jpg"
   ]
+ },
+ {
+  "date": "2026-12-07",
+  "format": "C",
+  "product": "ecom-operating-system",
+  "hook": "Your whole week. 10 minutes.",
+  "hook_type": "visual pattern interrupt",
+  "debate_line": "Checking sales every day isn’t knowing your numbers. A weekly P&L is.",
+  "trend_pattern": "trend check skipped (vidIQ 0 credits until 8 Dec); used in-house pattern: frame-1 ticking stopwatch with depleting 3D ring, then a tab-by-tab app demo against the clock",
+  "files": [
+   "social/2026-12-07/video.mp4",
+   "social/2026-12-07/cover.jpg",
+   "social/2026-12-07/pin.jpg"
+  ]
  }
 ]
