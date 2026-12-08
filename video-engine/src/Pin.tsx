@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Your whole store week', 'in [10 minutes]'],
-  sub: 'The Monday check-in · 4 inputs, 1 scorecard',
+  title: ['When to kill a new ad:', 'not at [$10]'],
+  sub: 'Same ad, judged 3 ways · target CPA $30',
   rows: [
-    {label: 'Orders · paste from Shopify', value: '142 · $5,680', note: 'step 1 of 4', tone: 'mid'},
-    {label: 'Ad spend · last 7 days', value: '−$1,450', note: 'step 2 of 4', tone: 'bad'},
-    {label: 'Stock count · 3 SKUs', value: '1 flag', note: 'hoodie: 9 days left → reorder', tone: 'bad'},
-    {label: 'Cash in bank', value: '$7,900', note: 'step 4 of 4 · done in 8:13', tone: 'good'},
+    {label: 'Killed at $10 spent', value: '✗ 0 sales', note: 'a third of one sale · no data yet', tone: 'bad'},
+    {label: 'Killed after 1 day', value: '✗ 1 sale', note: '$25 spent · one day isn’t a test', tone: 'bad'},
+    {label: 'Scored at $60 (2× CPA)', value: '✓ SCALE', note: 'hook · click · checkout all scored', tone: 'good'},
+    {label: 'Rule of thumb', value: '2× CPA', note: 'spend this much before you judge', tone: 'mid'},
   ],
-  box: {kicker: 'WEEK 49 · PROFIT', value: '$1,240', right: 'Sales $5,680\n− all costs $4,440\n= what the week made'},
-  footer: 'Ecom Operating System · example figures',
+  box: {kicker: 'SAME AD · AD SCORE', value: '74/100', right: 'Verdict: SCALE\njudged at $60,\nnot day one'},
+  footer: 'Ad Creative Testing System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
