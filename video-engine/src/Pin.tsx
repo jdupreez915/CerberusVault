@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['When to kill a new ad:', 'not at [$10]'],
-  sub: 'Same ad, judged 3 ways · target CPA $30',
+  title: ['200 “LINK” comments', 'by hand = [2h 13m]'],
+  sub: 'Time to answer one comment by hand (example)',
   rows: [
-    {label: 'Killed at $10 spent', value: '✗ 0 sales', note: 'a third of one sale · no data yet', tone: 'bad'},
-    {label: 'Killed after 1 day', value: '✗ 1 sale', note: '$25 spent · one day isn’t a test', tone: 'bad'},
-    {label: 'Scored at $60 (2× CPA)', value: '✓ SCALE', note: 'hook · click · checkout all scored', tone: 'good'},
-    {label: 'Rule of thumb', value: '2× CPA', note: 'spend this much before you judge', tone: 'mid'},
+    {label: 'Open the comment + copy link', value: '10 s', note: 'find the post, copy your product URL', tone: 'bad'},
+    {label: 'Find them in your DMs', value: '10 s', note: 'search the username, open the chat', tone: 'bad'},
+    {label: 'Type the message + log lead', value: '20 s', note: 'write it, then add them to your sheet', tone: 'bad'},
+    {label: 'Keyword automation', value: '✓ auto', note: 'comment “LINK” → DM with link → lead logged', tone: 'good'},
   ],
-  box: {kicker: 'SAME AD · AD SCORE', value: '74/100', right: 'Verdict: SCALE\njudged at $60,\nnot day one'},
-  footer: 'Ad Creative Testing System · example figures',
+  box: {kicker: '40 s × 200 COMMENTS', value: '8,000 s', right: '= 2h 13m\nfor one post\n(example)'},
+  footer: 'Instagram Comment-to-DM Automation · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

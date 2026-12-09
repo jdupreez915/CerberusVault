@@ -477,5 +477,19 @@
       "social/2026-12-08/cover.jpg",
       "social/2026-12-08/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-09",
+    "format": "B",
+    "product": "instagram-comment-to-dm",
+    "hook": "Store owners getting “LINK” comments:",
+    "hook_type": "identity call-out",
+    "debate_line": "Hand-replying 200 comments isn’t community. It’s admin.",
+    "trend_pattern": "vidIQ outliers (last 30 days): faceless 'If you own a small business…' / 'Hey small business owner' identity call-out text on frame 1 (40x–111x median) and 'what my DMs look like as a…' comment/DM-screen visuals; borrowed as frame-1 identity call-out over a filling comment section",
+    "files": [
+      "social/2026-12-09/video.mp4",
+      "social/2026-12-09/cover.jpg",
+      "social/2026-12-09/pin.jpg"
+    ]
   }
 ]
