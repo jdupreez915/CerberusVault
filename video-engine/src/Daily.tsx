@@ -1,9 +1,9 @@
 /**
- * DAILY VIDEO — 2026-12-09 · format B (maths breakdown) · Instagram Comment-to-DM Automation.
- * Idea (example figures): a post gets 200 "LINK" comments. Answering one by hand = 5+5+10+15+5 = 40 s.
- *   40 s × 200 = 8,000 s = 2 h 13 min for one post. Fix: keyword comment → DM with link → lead logged.
- * Timeline (s): 0 hook + comment stack · 1.2 tag · 2.5 step rows (3D bars) · 5.8 total · 7.0 punch-in multiply panel
- *               · 8.6 debate bubble · 10.4 payoff (3D ring) · 11.4 flow chips · 12.6 end card · 15.0 end.
+ * DAILY VIDEO — 2026-12-10 · format C (product demo) · Influencer & UGC Outreach CRM.
+ * Idea: a lazy "hey babe collab?" DM gets left on seen. The CRM's message builder picks a template, fills name / reason /
+ *   offer / code, builds a 4-line pitch, then logs the creator into the follow-up queue (overdue first) with a Day-3 follow-up.
+ * Timeline (s): 0 hook + seen DM · 1.2 seen stamp · 2.5 callouts · 4.6 builder panel (punch-in) · 6.9 message builds
+ *               · 9.0 debate bubble · 10.8 payoff: queue + 3D envelope/ring · 12.6 end card · 15.0 end.
  */
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from './brand';
@@ -12,154 +12,196 @@ import {BeatCaption} from './components/BeatCaption';
 import {CommentBubble} from './components/CommentBubble';
 import {EndCard} from './components/EndCard';
 import {ExampleLabel} from './components/ExampleLabel';
-import {Canvas3D, Bars3D, Drifters, PayoffRing, type Lane3D} from './components/Lanes3D';
+import {Canvas3D, Drifters, PayoffRing} from './components/Lanes3D';
 import {backOut, clamp, easeOut} from './components/anim';
 
 export const DAILY_SECONDS = 15;
 
 // ---------------- CONFIG (edit per day) ----------------
 const CONFIG = {
-  showExampleLabel: true,
-  hook: ['Store owners', 'getting [“LINK”]', 'comments:'],
-  comments: [
-    {u: 'jess.k', c: 'LINK'}, {u: 'mo_builds', c: 'link pls 🙏'}, {u: 'tanya.r', c: 'LINK'}, {u: 'dee_shop', c: 'how much? LINK'},
-    {u: 'kyle.m', c: 'LINK'}, {u: 'ana.v', c: 'LINK!!'}, {u: 'sam_t', c: 'need the link'},
+  hook: ['Your creator DM,', 'left on [seen].'],
+  badDm: 'hey babe 😍 love ur content!! collab?',
+  seen: 'Seen · 4 days ago',
+  stamp: 'NO REPLY',
+  callouts: [{at: 2.7, text: 'no name', x: 120, y: 980}, {at: 3.1, text: 'no reason', x: 400, y: 1050}, {at: 3.5, text: 'no offer', x: 700, y: 980}],
+  builder: {
+    title: 'MESSAGE BUILDER',
+    template: 'Template 3 of 10 · First pitch',
+    fields: [
+      {k: 'Creator', v: 'Mia · @mia.makes'}, {k: 'Why her', v: 'your desk-setup reel'},
+      {k: 'Offer', v: '$150 + product (example)'}, {k: 'Code', v: 'MIA10'},
+    ],
+  },
+  message: [
+    'Hi Mia, loved your desk-setup reel.',
+    'Our lamp fits that exact look.',
+    'Offer: $150 + the lamp for 1 video.',
+    'Your code: MIA10. Free Thursday?',
   ],
-  hookTag: {at: 1.2, text: 'each one = a DM by hand'},
-  sub: 'answering ONE comment by hand',
-  steps: [
-    {label: 'Open the comment', s: 5}, {label: 'Copy your product link', s: 5}, {label: 'Find them in DMs', s: 10},
-    {label: 'Type the message', s: 15}, {label: 'Log the lead', s: 5},
-  ],
-  total: {label: '= per comment', value: '40 s'},
-  multiply: {a: '40 s', b: '200 comments', note: 'one post · example'},
   captions: [
-    {at: 2.5, text: 'One [reply]'}, {at: 5.8, text: '[40 seconds]'}, {at: 7.0, text: 'Now [× 200]'},
-    {at: 8.6, text: '[Hot] take:'}, {at: 10.4, text: 'Per [post]'},
+    {at: 2.5, text: 'What’s [missing]?'}, {at: 4.6, text: 'Pick a [template]'}, {at: 6.9, text: 'Message [built]'},
+    {at: 9.0, text: '[Hot] take:'}, {at: 10.8, text: 'Now [logged]'},
   ],
-  debate: 'Hand-replying 200 comments\nisn’t community. [It’s admin.]',
-  payoff: {kicker: '200 “LINK” COMMENTS BY HAND', value: '2h 13m', formula: '40 s × 200 = 8,000 seconds', note: 'example · one post'},
-  flow: ['comment “LINK”', 'DM with link', 'lead logged'],
-  end: {line1: 'Let the keyword', line2: 'send the link.', product: 'Instagram Comment-to-DM Automation', pillSize: 29},
-  t: {steps: 2.6, stepGap: 0.6, total: 5.8, mult: 7.0, debate: 8.6, payoff: 10.4, flow: 11.4, end: 12.6},
+  debate: '“Collab?” isn’t a pitch.\n[It’s homework for\nthe creator.]',
+  queue: [
+    {name: 'Jay · @jaycooks', note: 'follow-up 2 days overdue', tone: 'bad'},
+    {name: 'Rosa · @rosa.ugc', note: 'reply due today', tone: 'mid'},
+    {name: 'Mia · @mia.makes', note: 'pitch sent · follow up Day 3', tone: 'good'},
+  ],
+  end: {line1: 'Name. Reason. Offer.', line2: 'Then follow up.', product: 'Influencer & UGC Outreach CRM', pillSize: 32},
+  t: {callouts: 2.5, builder: 4.6, fieldGap: 0.4, message: 6.9, lineGap: 0.45, debate: 9.0, payoff: 10.8, end: 12.6},
 };
 // --------------------------------------------------------
 
-const ROW_TOP = 560; const ROW_H = 116; const ROW_GAP = 132; const TRACK_X = 106; const TRACK_W = 700;
+const px = (x: number, y: number): [number, number, number] => [x - 540, 960 - y, 0];
 
-/** Hook visual: a post's comment section filling with "LINK" — readable on frame 1, new comments pop every 0.3 s. */
-const CommentStack: React.FC<{t: number}> = ({t}) => {
-  const out = clamp((t - 2.2) / 0.3); if (out >= 1) return null;
-  const shown = Math.min(CONFIG.comments.length, 3 + Math.floor(t / 0.3));
-  const count = Math.round(37 + (200 - 37) * easeOut(t / 2.0));
-  const visible = CONFIG.comments.slice(0, shown).slice(-4);
-  const tg = t >= CONFIG.hookTag.at ? backOut((t - CONFIG.hookTag.at) / 0.3) : 0;
+/** 3D hero: a low-poly envelope that flies from the message panel up and away when the pitch is sent. */
+const Envelope3D: React.FC<{fromS: number}> = ({fromS}) => {
+  const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps; const k = (t - fromS) / 1.4;
+  if (k < 0 || k > 1) return null;
+  const e = easeOut(k); const [x, y] = px(120 + 860 * e, 1520 - 120 * e - 200 * Math.sin(Math.PI * e));
+  const s = 1.1 - 0.6 * e;
   return (
-    <div style={{position: 'absolute', inset: 0, zIndex: 20, opacity: 1 - out}}>
-      <div style={{position: 'absolute', left: 110, top: 540, width: 860, height: 560, borderRadius: 40, background: '#1c1918', border: `4px solid ${C.line}`, overflow: 'hidden'}}>
-        <div style={{position: 'absolute', left: 44, top: 34, right: 44, display: 'flex', justifyContent: 'space-between', fontSize: 34, fontWeight: 800, color: C.muted, letterSpacing: 2}}>
-          <span>COMMENTS</span><span style={{color: C.red, fontVariantNumeric: 'tabular-nums'}}>💬 {count}</span>
+    <group position={[x, y, 120]} rotation={[0.5 - 0.3 * e, -0.6 + 1.6 * e, 0.3 - 0.5 * e]} scale={s}>
+      <mesh><boxGeometry args={[220, 140, 16]} /><meshStandardMaterial color={C.white} metalness={0.1} roughness={0.5} /></mesh>
+      <mesh position={[0, 26, 10]} rotation={[0, 0, Math.PI / 4]} scale={[1, 1, 1]}>
+        <boxGeometry args={[110, 110, 4]} /><meshStandardMaterial color={C.red} metalness={0.2} roughness={0.4} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Hook visual: a DM thread with a lazy pitch, "Seen" under it, then a red NO REPLY stamp. Readable on frame 1. */
+const SeenThread: React.FC<{t: number}> = ({t}) => {
+  const out = clamp((t - (CONFIG.t.builder - 0.2)) / 0.3); if (out >= 1) return null;
+  const st = t >= 1.2 ? backOut((t - 1.2) / 0.3) : 0;
+  const dots = t < 1.2 ? Math.floor(t * 4) % 4 : 0;
+  const strike = t >= 3.9 ? easeOut((t - 3.9) / 0.35) : 0;
+  return (
+    <div style={{position: 'absolute', inset: 0, zIndex: 20, opacity: 1 - out, transform: `translateX(${-out * 200}px)`}}>
+      <div style={{position: 'absolute', left: 90, top: 480, width: 900, height: 640, borderRadius: 44, background: '#141111', border: `4px solid ${C.line}`, overflow: 'hidden'}}>
+        <div style={{height: 120, borderBottom: `3px solid ${C.line}`, display: 'flex', alignItems: 'center', gap: 24, padding: '0 40px'}}>
+          <div style={{width: 76, height: 76, borderRadius: '50%', background: 'linear-gradient(135deg,#e5383b,#7a1f21)'}} />
+          <div><div style={{fontSize: 40, fontWeight: 900}}>mia.makes</div><div style={{fontSize: 28, fontWeight: 600, color: C.muted}}>UGC creator · 48k</div></div>
         </div>
-        {visible.map((c, i) => {
-          const idx = CONFIG.comments.indexOf(c); const bornAt = idx < 3 ? -1 : (idx - 3) * 0.3;
-          const p = bornAt < 0 ? 1 : backOut((t - bornAt) / 0.25);
-          return (
-            <div key={c.u} style={{position: 'absolute', left: 44, right: 44, top: 110 + i * 106, height: 90, display: 'flex', alignItems: 'center', gap: 22,
-              transform: `translateX(${(1 - p) * 120}px)`, opacity: clamp(p)}}>
-              <div style={{width: 68, height: 68, borderRadius: '50%', background: i % 2 ? '#5c5552' : '#3a3433', flexShrink: 0}} />
-              <div><div style={{fontSize: 28, fontWeight: 700, color: C.muted}}>{c.u}</div>
-                <div style={{fontSize: 44, fontWeight: 900, color: /link/i.test(c.c) ? C.white : C.white}}>{c.c}</div></div>
-            </div>
-          );
-        })}
+        <div style={{position: 'absolute', right: 40, top: 170, maxWidth: 680, background: '#3a3433', borderRadius: '40px 40px 10px 40px', padding: '30px 38px',
+          fontSize: 54, fontWeight: 800, lineHeight: 1.12}}>
+          <span style={{position: 'relative'}}>{CONFIG.badDm}
+            <span style={{position: 'absolute', left: 0, top: '50%', height: 8, width: `${100 * strike}%`, background: C.red, borderRadius: 4}} /></span>
+        </div>
+        <div style={{position: 'absolute', right: 46, top: 400, fontSize: 32, fontWeight: 700, color: t >= 1.2 ? C.red : C.muted}}>
+          {t < 1.2 ? 'Delivered' + '.'.repeat(dots) : CONFIG.seen}</div>
       </div>
-      {t >= CONFIG.hookTag.at && (
-        <div style={{position: 'absolute', left: 150, top: 1070, zIndex: 25, fontSize: 56, fontWeight: 900, color: C.bg, background: C.white, whiteSpace: 'nowrap',
-          borderRadius: 20, padding: '12px 30px', transform: `rotate(-4deg) scale(${tg})`, boxShadow: '0 20px 60px rgba(0,0,0,.6)'}}>{CONFIG.hookTag.text}</div>
+      {t >= 1.2 && (
+        <div style={{position: 'absolute', left: 130, top: 940, fontSize: 84, fontWeight: 900, color: C.red, border: `10px solid ${C.red}`, borderRadius: 24,
+          padding: '6px 34px', letterSpacing: 4, background: 'rgba(10,9,9,.85)', transform: `rotate(-8deg) scale(${0.4 + 0.6 * st})`, opacity: clamp(st) * (1 - clamp((t - 2.4) / 0.25))}}>
+          {CONFIG.stamp}</div>
       )}
+      {CONFIG.callouts.map((c, i) => {
+        if (t < c.at) return null; const p = backOut((t - c.at) / 0.3);
+        return (<div key={i} style={{position: 'absolute', left: c.x, top: c.y, zIndex: 30, background: C.red, color: C.white, fontSize: 48, fontWeight: 900,
+          borderRadius: 999, padding: '14px 30px', whiteSpace: 'nowrap', transform: `scale(${p}) rotate(${i % 2 ? 3 : -3}deg)`, boxShadow: '0 16px 50px rgba(0,0,0,.6)'}}>✕ {c.text}</div>);
+      })}
+    </div>
+  );
+};
+
+/** Demo panel: template chip, fields fill one by one, then the 4-line message builds in a preview with a SEND button. */
+const Builder: React.FC<{t: number}> = ({t}) => {
+  const T = CONFIG.t; if (t < T.builder || t >= T.debate + 0.2) return null;
+  const k = backOut((t - T.builder) / 0.4); const msgOn = t >= T.message;
+  const shift = msgOn ? easeOut((t - T.message) / 0.4) : 0;
+  return (
+    <div style={{position: 'absolute', left: 70, top: 440, width: 940, zIndex: 30, transform: `translateY(${(1 - k) * 400}px)`, opacity: clamp((t - T.builder) / 0.15)}}>
+      <div style={{borderRadius: 36, background: C.panel, border: `4px solid ${C.line}`, padding: '30px 36px', height: 960, boxSizing: 'border-box', overflow: 'hidden', position: 'relative'}}>
+        <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+          <div style={{fontSize: 32, fontWeight: 800, letterSpacing: 4, color: C.muted}}>{CONFIG.builder.title}</div>
+          <div style={{fontSize: 28, fontWeight: 800, color: C.green}}>● CRM</div>
+        </div>
+        <div style={{marginTop: 20, display: 'inline-block', background: C.white, color: C.bg, fontSize: 38, fontWeight: 900, borderRadius: 16, padding: '12px 24px',
+          transform: `scale(${backOut((t - T.builder - 0.2) / 0.3)})`, transformOrigin: '0 50%'}}>{CONFIG.builder.template} ▾</div>
+        <div style={{transform: `translateY(${-shift * 40}px) scale(${1 - 0.18 * shift})`, transformOrigin: '0 0', marginTop: 26}}>
+          {CONFIG.builder.fields.map((f, i) => {
+            const at = T.builder + 0.5 + i * T.fieldGap; const typed = clamp((t - at) / 0.3); const n = Math.round(f.v.length * typed);
+            return (
+              <div key={i} style={{display: 'flex', alignItems: 'center', height: 92, marginTop: 12, borderRadius: 18, background: '#201c1b',
+                border: `3px solid ${typed > 0 && typed < 1 ? C.red : C.line}`, padding: '0 26px'}}>
+                <div style={{width: 200, fontSize: 32, fontWeight: 700, color: C.muted}}>{f.k}</div>
+                <div style={{fontSize: 42, fontWeight: 800, whiteSpace: 'nowrap'}}>{f.v.slice(0, n)}{typed > 0 && typed < 1 ? '|' : ''}</div>
+                {typed >= 1 && <div style={{marginLeft: 'auto', fontSize: 38, color: C.green, fontWeight: 900}}>✓</div>}
+              </div>
+            );
+          })}
+        </div>
+        {msgOn && (
+          <div style={{position: 'absolute', left: 36, right: 36, top: 520, borderRadius: 30, background: '#0f1a13', border: `4px solid ${C.green}`, padding: '28px 32px',
+            boxShadow: '0 0 60px rgba(94,227,143,.25)', transform: `translateY(${(1 - easeOut((t - T.message) / 0.35)) * 300}px)`}}>
+            <div style={{fontSize: 28, fontWeight: 800, letterSpacing: 3, color: C.green, marginBottom: 12}}>PREVIEW · TO @MIA.MAKES</div>
+            {CONFIG.message.map((l, i) => {
+              const at = T.message + 0.3 + i * T.lineGap; if (t < at) return null; const p = easeOut((t - at) / 0.25);
+              return <div key={i} style={{fontSize: 42, fontWeight: 800, lineHeight: 1.3, opacity: p, transform: `translateX(${(1 - p) * 40}px)`, whiteSpace: 'nowrap'}}>{l}</div>;
+            })}
+            {t >= T.message + 0.3 + 4 * T.lineGap && (
+              <div style={{marginTop: 16, display: 'inline-block', background: C.green, color: C.bg, fontSize: 36, fontWeight: 900, borderRadius: 999, padding: '10px 30px',
+                transform: `scale(${backOut((t - T.message - 0.3 - 4 * T.lineGap) / 0.3)})`}}>Copy + log ➜</div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+/** Payoff: follow-up queue (overdue first) with the new creator sliding in, a 3D ring behind the Day 3 badge. */
+const Queue: React.FC<{t: number}> = ({t}) => {
+  const T = CONFIG.t; if (t < T.payoff || t >= T.end) return null;
+  const k = clamp((t - T.payoff) / 0.2);
+  return (
+    <div style={{position: 'absolute', left: 70, top: 390, width: 940, zIndex: 30, opacity: k}}>
+      <div style={{textAlign: 'center', fontSize: 34, fontWeight: 800, letterSpacing: 4, color: C.muted}}>FOLLOW-UP QUEUE · OVERDUE FIRST</div>
+      <div style={{position: 'relative', height: 420, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <div style={{textAlign: 'center', transform: `scale(${0.8 + 0.2 * backOut((t - T.payoff - 0.3) / 0.35)})`}}>
+          <div style={{fontSize: 170, fontWeight: 900, letterSpacing: -6, lineHeight: 1, color: C.white}}>Day 3</div>
+          <div style={{fontSize: 38, fontWeight: 800, color: C.green, marginTop: 10, background: 'rgba(10,9,9,.85)', borderRadius: 999, padding: '6px 22px', display: 'inline-block'}}>follow-up queued for you</div>
+        </div>
+      </div>
+      {CONFIG.queue.map((q, i) => {
+        const at = T.payoff + 0.2 + i * 0.3; if (t < at) return null; const p = backOut((t - at) / 0.3);
+        const col = q.tone === 'bad' ? C.red : q.tone === 'mid' ? C.white : C.green;
+        return (
+          <div key={i} style={{marginTop: 18, height: 120, borderRadius: 24, display: 'flex', alignItems: 'center', padding: '0 30px', gap: 24,
+            background: q.tone === 'good' ? '#0f1a13' : C.panel, border: `4px solid ${q.tone === 'good' ? C.green : C.line}`,
+            transform: `translateX(${(1 - p) * 300}px)`, boxShadow: q.tone === 'good' ? '0 0 50px rgba(94,227,143,.3)' : 'none'}}>
+            <div style={{width: 26, height: 26, borderRadius: '50%', background: col, flexShrink: 0}} />
+            <div><div style={{fontSize: 42, fontWeight: 900}}>{q.name}</div><div style={{fontSize: 32, fontWeight: 700, color: col}}>{q.note}</div></div>
+          </div>
+        );
+      })}
     </div>
   );
 };
 
 export const Daily: React.FC = () => {
   const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps; const T = CONFIG.t;
-  const multOn = t >= T.mult && t < T.debate + 0.2;
-  const zoom = multOn && t < T.debate ? 1 + 0.06 * easeOut((t - T.mult) / 0.35) : (t < 2.4 ? 1 + 0.04 * easeOut(t / 2.2) : 1);
-  const rowsOut = t >= T.mult ? easeOut((t - T.mult) / 0.35) : 0;
-  const lanes3d: Lane3D[] = CONFIG.steps.map((s, i) => ({y: ROW_TOP + i * ROW_GAP + ROW_H - 26, fromX: TRACK_X, maxW: TRACK_W, value: s.s, scaleMax: 15,
-    startS: T.steps + i * T.stepGap + 0.15, resultS: T.total, good: false}));
-  const totalOn = t >= T.total;
+  // punch-ins: slow push on the hook, pop on the builder, pop on the message
+  const zoom = t < 2.4 ? 1 + 0.05 * easeOut(t / 2.3)
+    : t >= T.builder && t < T.builder + 0.6 ? 1 + 0.04 * Math.sin(Math.PI * clamp((t - T.builder) / 0.6))
+    : t >= T.message && t < T.debate ? 1 + 0.05 * easeOut((t - T.message) / 0.4) : 1;
   return (
     <AbsoluteFill style={{background: C.bg, fontFamily: FONT, color: C.white}}>
-      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '540px 800px'}}>
-        {CONFIG.showExampleLabel && <ExampleLabel dim={t >= T.debate && t < T.payoff} />}
-        <Hook lines={CONFIG.hook} size={112} />
-        <CommentStack t={t} />
+      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '540px 860px'}}>
+        <Canvas3D zIndex={5}><Drifters /></Canvas3D>
+        {t >= T.builder && <ExampleLabel dim={t >= T.debate && t < T.payoff} />}
+        <Hook lines={CONFIG.hook} size={108} />
+        <SeenThread t={t} />
         <BeatCaption beats={CONFIG.captions} until={T.end} />
-        <div style={{position: 'absolute', left: 70, top: 460, width: 900, fontSize: 40, fontWeight: 600, color: '#b9b0aa', zIndex: 20,
-          opacity: (t >= 2.6 && t < T.mult ? clamp((t - 2.6) / 0.2) : 0)}}>{CONFIG.sub}</div>
-        {t >= T.steps && rowsOut < 1 && CONFIG.steps.map((s, i) => {
-          const st = T.steps + i * T.stepGap; if (t < st) return null;
-          const inK = backOut((t - st) / 0.3); const p = easeOut((t - st - 0.15) / 0.6);
-          return (
-            <div key={i} style={{position: 'absolute', left: 70, top: ROW_TOP + i * ROW_GAP, width: 900, height: ROW_H, borderRadius: 24, zIndex: 5,
-              background: C.panel, border: `3px solid ${totalOn ? '#3a2526' : C.line}`, opacity: (1 - rowsOut) * clamp((t - st) / 0.12),
-              transform: `translateX(${(1 - inK) * 160 - rowsOut * 200}px)`}}>
-              <div style={{position: 'absolute', left: 36, top: 14, fontSize: 42, fontWeight: 900, letterSpacing: -1}}>{s.label}</div>
-              <div style={{position: 'absolute', right: 36, top: 14, fontSize: 46, fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: totalOn ? C.red : C.white}}>
-                {Math.round(s.s * clamp(p))} s</div>
-              <div style={{position: 'absolute', left: 36, width: TRACK_W, bottom: 16, height: 22, borderRadius: 11, background: '#262120'}} />
-            </div>
-          );
-        })}
-        {totalOn && rowsOut < 1 && (
-          <div style={{position: 'absolute', left: 70, top: ROW_TOP + 5 * ROW_GAP + 6, width: 900, height: 130, borderRadius: 26, zIndex: 30, background: C.red,
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px', boxSizing: 'border-box',
-            transform: `scale(${backOut((t - T.total) / 0.3)})`, opacity: 1 - rowsOut, boxShadow: '0 0 60px rgba(229,56,59,.45)'}}>
-            <span style={{fontSize: 46, fontWeight: 800}}>{CONFIG.total.label}</span>
-            <span style={{fontSize: 96, fontWeight: 900, letterSpacing: -3}}>{CONFIG.total.value}</span>
-          </div>
-        )}
-        <Canvas3D zIndex={10} opacity={1 - rowsOut}>
-          <Drifters />
-          <Bars3D lanes={lanes3d.filter((l) => t >= l.startS)} />
-        </Canvas3D>
-        {multOn && (() => {
-          const k = backOut((t - T.mult) / 0.35); const b2 = t >= T.mult + 0.5 ? backOut((t - T.mult - 0.5) / 0.3) : 0;
-          return (
-            <div style={{position: 'absolute', left: 70, top: 520, width: 900, height: 700, zIndex: 30, borderRadius: 36, background: C.panel, border: `4px solid ${C.line}`,
-              textAlign: 'center', transform: `translateY(${(1 - k) * 300}px)`, opacity: clamp((t - T.mult) / 0.15)}}>
-              <div style={{marginTop: 70, fontSize: 200, fontWeight: 900, letterSpacing: -6, lineHeight: 1}}>{CONFIG.multiply.a}</div>
-              <div style={{fontSize: 120, fontWeight: 900, color: C.red, lineHeight: 1.1, transform: `scale(${b2})`}}>×</div>
-              <div style={{fontSize: 110, fontWeight: 900, letterSpacing: -3, lineHeight: 1, transform: `scale(${b2})`}}>{CONFIG.multiply.b}</div>
-              <div style={{marginTop: 34, fontSize: 36, fontWeight: 700, color: C.muted, letterSpacing: 2}}>{CONFIG.multiply.note.toUpperCase()}</div>
-            </div>
-          );
-        })()}
+        <Builder t={t} />
         <CommentBubble text={CONFIG.debate} fromS={T.debate} toS={T.payoff} />
-        {t >= T.payoff + 0.1 && t < T.end && (<>
-          <Canvas3D zIndex={25}><PayoffRing cx={540} cy={720} fromS={T.payoff + 0.1} toS={T.end} r={300} /></Canvas3D>
-          <div style={{position: 'absolute', left: 70, top: 480, width: 900, height: 640, borderRadius: 36, background: 'rgba(31,17,18,.62)', border: `4px solid ${C.red}`,
-            boxShadow: '0 0 80px rgba(229,56,59,.35)', textAlign: 'center', paddingTop: 56, zIndex: 30, opacity: clamp((t - T.payoff - 0.1) / 0.2),
-            transform: `scale(${0.9 + 0.1 * backOut((t - T.payoff - 0.1) / 0.3)})`}}>
-            <div style={{fontSize: 38, fontWeight: 800, letterSpacing: 3, color: C.red}}>{CONFIG.payoff.kicker}</div>
-            <div style={{fontSize: 200, fontWeight: 900, letterSpacing: -6, color: C.white, lineHeight: 1, marginTop: 14}}>{CONFIG.payoff.value}</div>
-            <div style={{fontSize: 40, fontWeight: 700, color: '#cfc7c1', marginTop: 20}}>{CONFIG.payoff.formula}</div>
-            <div style={{fontSize: 32, fontWeight: 700, color: C.muted, marginTop: 8, letterSpacing: 2}}>{CONFIG.payoff.note.toUpperCase()}</div>
-            {t >= T.flow && (
-              <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, marginTop: 44}}>
-                {CONFIG.flow.map((f, i) => {
-                  const p = backOut((t - T.flow - i * 0.2) / 0.3); if (t < T.flow + i * 0.2) return null;
-                  return (<div key={i} style={{display: 'flex', alignItems: 'center', gap: 10}}>
-                    {i > 0 && <span style={{fontSize: 40, fontWeight: 900, color: C.green}}>→</span>}
-                    <div style={{background: '#101a13', border: `3px solid ${C.green}`, borderRadius: 999, padding: '12px 18px', fontSize: 28, fontWeight: 800,
-                      color: C.green, whiteSpace: 'nowrap', transform: `scale(${p})`}}>{f}</div></div>);
-                })}
-              </div>
-            )}
-            {t >= T.flow + 0.6 && <div style={{marginTop: 26, fontSize: 36, fontWeight: 800, color: C.green, opacity: clamp((t - T.flow - 0.6) / 0.2)}}>sent + logged for you, automatically</div>}
-          </div>
-        </>)}
+        <Canvas3D zIndex={25}>
+          <PayoffRing cx={540} cy={645} fromS={T.payoff + 0.3} toS={T.end} r={185} />
+        </Canvas3D>
+        <Queue t={t} />
+        <Canvas3D zIndex={45}><Envelope3D fromS={T.payoff} /></Canvas3D>
       </AbsoluteFill>
       <EndCard fromS={T.end} {...CONFIG.end} />
     </AbsoluteFill>

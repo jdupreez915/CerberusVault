@@ -491,5 +491,21 @@
       "social/2026-12-09/cover.jpg",
       "social/2026-12-09/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-10",
+    "format": "C",
+    "product": "influencer-ugc-crm",
+    "hook": "Your creator DM, left on seen.",
+    "hook_type": "visual pattern interrupt",
+    "debate_line": "“Collab?” isn’t a pitch. It’s homework for the creator.",
+    "trend_pattern": "'Fixing/rewriting the bad message' critique (bad version struck out → rewritten line by line), seen in DM-format and ad-copy-rewrite outliers on IG/TikTok (last 30 days)",
+    "angle": "Message builder demo: lazy 'collab?' DM left on seen → template fills name/reason/offer/code → 4-line pitch → logged in follow-up queue (overdue first), Day 3 follow-up",
+    "three_d": "Three.js low-poly envelope flying on send + spinning green ring behind 'Day 3' + drifting icosahedrons",
+    "files": [
+      "social/2026-12-10/video.mp4",
+      "social/2026-12-10/cover.jpg",
+      "social/2026-12-10/pin.jpg"
+    ]
   }
 ]

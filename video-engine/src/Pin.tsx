@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['200 “LINK” comments', 'by hand = [2h 13m]'],
-  sub: 'Time to answer one comment by hand (example)',
+  title: ['“Collab?” isn’t a pitch.', 'Send [4 lines] instead'],
+  sub: 'A first DM to a UGC creator (example)',
   rows: [
-    {label: 'Open the comment + copy link', value: '10 s', note: 'find the post, copy your product URL', tone: 'bad'},
-    {label: 'Find them in your DMs', value: '10 s', note: 'search the username, open the chat', tone: 'bad'},
-    {label: 'Type the message + log lead', value: '20 s', note: 'write it, then add them to your sheet', tone: 'bad'},
-    {label: 'Keyword automation', value: '✓ auto', note: 'comment “LINK” → DM with link → lead logged', tone: 'good'},
+    {label: '1 · Their name + why them', value: 'Hi Mia', note: '“loved your desk-setup reel”', tone: 'mid'},
+    {label: '2 · Why your product fits', value: 'the lamp', note: '“our lamp fits that exact look”', tone: 'mid'},
+    {label: '3 · A clear offer', value: '$150', note: '$150 + product for 1 video (example)', tone: 'mid'},
+    {label: '4 · Code + next step', value: '✓ sent', note: 'code MIA10 · “free Thursday?”', tone: 'good'},
   ],
-  box: {kicker: '40 s × 200 COMMENTS', value: '8,000 s', right: '= 2h 13m\nfor one post\n(example)'},
-  footer: 'Instagram Comment-to-DM Automation · example figures',
+  box: {kicker: 'THEN FOLLOW UP ON', value: 'Day 3', right: 'queued for you\noverdue first\n10 templates'},
+  footer: 'Influencer & UGC Outreach CRM · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
