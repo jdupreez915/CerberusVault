@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['“Collab?” isn’t a pitch.', 'Send [4 lines] instead'],
-  sub: 'A first DM to a UGC creator (example)',
+  title: ['Your Black Friday payout', 'isn’t [profit] yet'],
+  sub: 'Same $9,400 payout, 3 ways · 13 weeks ahead',
   rows: [
-    {label: '1 · Their name + why them', value: 'Hi Mia', note: '“loved your desk-setup reel”', tone: 'mid'},
-    {label: '2 · Why your product fits', value: 'the lamp', note: '“our lamp fits that exact look”', tone: 'mid'},
-    {label: '3 · A clear offer', value: '$150', note: '$150 + product for 1 video (example)', tone: 'mid'},
-    {label: '4 · Code + next step', value: '✓ sent', note: 'code MIA10 · “free Thursday?”', tone: 'good'},
+    {label: 'Spent it all on ads', value: '✗ wk 5', note: 'ad bill lands as January sales slow', tone: 'bad'},
+    {label: 'Reordered big', value: '✗ wk 7', note: 'cash stuck in stock until March', tone: 'bad'},
+    {label: 'Checked 13-week cash first', value: '✓ 13 wks', note: 'ad bills, refunds & stock mapped first', tone: 'good'},
+    {label: 'Before you spend it, subtract', value: '4 things', note: 'ad bill · refunds · reorder · fixed costs', tone: 'mid'},
   ],
-  box: {kicker: 'THEN FOLLOW UP ON', value: 'Day 3', right: 'queued for you\noverdue first\n10 templates'},
-  footer: 'Influencer & UGC Outreach CRM · example figures',
+  box: {kicker: 'SAME $9,400 · SAFE TO SPEND', value: '$3,100', right: 'what’s left after\n13 weeks of bills,\nnot the payout'},
+  footer: 'Ecom Command Center · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

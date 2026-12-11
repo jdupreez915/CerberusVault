@@ -507,5 +507,19 @@
       "social/2026-12-10/cover.jpg",
       "social/2026-12-10/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-11",
+    "format": "A",
+    "product": "ecom-command-center",
+    "hook": "Don’t spend your Black Friday payout yet.",
+    "hook_type": "contrarian/myth-bust",
+    "debate_line": "A big December can still mean a broke January.",
+    "trend_pattern": "Faceless dark text-on-screen money paradox (\"Can a $120 sale leave you $85 worse off?\") + noob-vs-pro comparison; timely post-BFCM angle",
+    "files": [
+      "social/2026-12-11/video.mp4",
+      "social/2026-12-11/cover.jpg",
+      "social/2026-12-11/pin.jpg"
+    ]
   }
 ]
