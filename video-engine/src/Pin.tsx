@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Your Black Friday payout', 'isn’t [profit] yet'],
-  sub: 'Same $9,400 payout, 3 ways · 13 weeks ahead',
+  title: ['Your supplier quote', 'isn’t your [unit cost]'],
+  sub: 'Landed cost per unit = what it costs at your door',
   rows: [
-    {label: 'Spent it all on ads', value: '✗ wk 5', note: 'ad bill lands as January sales slow', tone: 'bad'},
-    {label: 'Reordered big', value: '✗ wk 7', note: 'cash stuck in stock until March', tone: 'bad'},
-    {label: 'Checked 13-week cash first', value: '✓ 13 wks', note: 'ad bills, refunds & stock mapped first', tone: 'good'},
-    {label: 'Before you spend it, subtract', value: '4 things', note: 'ad bill · refunds · reorder · fixed costs', tone: 'mid'},
+    {label: 'Supplier quote (FOB)', value: '$3.90', note: 'the number most people compare', tone: 'mid'},
+    {label: '+ Shipping & import duty', value: '+$2.19', note: 'shipping $1.55 · duty $0.64', tone: 'bad'},
+    {label: '+ QC, packing & payment fees', value: '+$0.58', note: 'fees $0.39 · payment fee $0.19', tone: 'bad'},
+    {label: 'Gap × 500-unit order', value: '$1,385', note: '$2.77 per unit you didn’t price in', tone: 'bad'},
   ],
-  box: {kicker: 'SAME $9,400 · SAFE TO SPEND', value: '$3,100', right: 'what’s left after\n13 weeks of bills,\nnot the payout'},
-  footer: 'Ecom Command Center · example figures',
+  box: {kicker: 'LANDED COST PER UNIT', value: '$6.67', right: '+71% on the quote.\nCompare suppliers\non this number.'},
+  footer: 'Supplier Sourcing System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

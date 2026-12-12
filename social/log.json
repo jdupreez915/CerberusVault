@@ -521,5 +521,19 @@
       "social/2026-12-11/cover.jpg",
       "social/2026-12-11/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-12",
+    "format": "B",
+    "product": "supplier-sourcing-system",
+    "hook": "$3.90 quote. $6.67 at your door.",
+    "hook_type": "answer-first/curiosity",
+    "debate_line": "Comparing quotes, not landed cost, is beginner sourcing.",
+    "trend_pattern": "Supplier 'how they know you're a beginner' / red-flag hooks outperforming on IG & TikTok (30d, 20-30x median); borrowed the 'beginner tell' framing as the debate beat",
+    "files": [
+      "social/2026-12-12/video.mp4",
+      "social/2026-12-12/cover.jpg",
+      "social/2026-12-12/pin.jpg"
+    ]
   }
 ]
