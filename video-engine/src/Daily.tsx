@@ -1,9 +1,10 @@
 /**
- * DAILY VIDEO — 2026-12-12 · format B (maths breakdown) · Supplier Sourcing System.
- * Idea (example figures): a $3.90 supplier quote becomes $6.67 landed per unit:
- *   3.90 + 1.55 shipping + 0.64 duty + 0.39 QC/packing fees + 0.19 payment fee = 6.67 (+71%). Gap $2.77 × 500 units = $1,385 per order.
- * Timeline (s): 0 hook + quote card · 0.4 "+71%" stamp · 1.2 tag · 2.6 cost rows (3D bars) · 5.8 total · 7.0 punch-in gap × 500 panel
- *               · 8.6 debate bubble · 10.4 payoff (3D ring) · 11.4 chips · 12.6 end card · 15.0 end.
+ * DAILY VIDEO — 2026-12-13 · format C (product demo) · Instagram Comment-to-DM Automation.
+ * Idea (example figures): the same "LINK" comment at 9:02 PM, two endings side by side (noob-vs-pro split pattern).
+ *   BY HAND: you reply at 11:47 PM (2h 45m later) → "Seen", no reply.  AUTOMATED: keyword matched → DM with link at 9:02 PM (4 sec) → lead logged.
+ * Timeline (s): 0 hook + two phones · 1.2 tag · 2.4 punch-in left (clock ticks) · 4.0 late DM · 4.6 seen badge
+ *               · 5.0 punch-in right · 5.4 keyword chip · 5.5 3D plane flies · 5.9 DM · 6.8 sheet row + 3D block · 8.4 debate
+ *               · 10.4 payoff (3D ring) · 11.4 chips · 12.6 end card · 15.0 end.
  */
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from './brand';
@@ -12,7 +13,7 @@ import {BeatCaption} from './components/BeatCaption';
 import {CommentBubble} from './components/CommentBubble';
 import {EndCard} from './components/EndCard';
 import {ExampleLabel} from './components/ExampleLabel';
-import {Canvas3D, Bars3D, Drifters, PayoffRing, type Lane3D} from './components/Lanes3D';
+import {Canvas3D, Drifters, PayoffRing} from './components/Lanes3D';
 import {backOut, clamp, easeOut} from './components/anim';
 
 export const DAILY_SECONDS = 15;
@@ -20,117 +21,149 @@ export const DAILY_SECONDS = 15;
 // ---------------- CONFIG (edit per day) ----------------
 const CONFIG = {
   showExampleLabel: true,
-  hook: ['$3.90 quote.', '[$6.67] at your door.'],
-  quote: {supplier: 'Supplier quote · MOQ 500', price: '$3.90', unit: 'per unit · FOB', stampAt: 0.4, stamp: '+71%'},
-  hookTag: {at: 1.2, text: 'that’s before it ships'},
-  sub: 'one unit, from quote to your door',
-  steps: [
-    {label: 'Supplier quote', v: 3.90, add: false}, {label: '+ Shipping', v: 1.55, add: true}, {label: '+ Import duty', v: 0.64, add: true},
-    {label: '+ QC & packing fees', v: 0.39, add: true}, {label: '+ Payment fee', v: 0.19, add: true},
-  ],
-  total: {label: '= landed per unit', value: '$6.67'},
-  multiply: {a: '+$2.77', b: '× 500 units', c: '= $1,385', note: 'per order you didn’t price in · example'},
+  hook: ['Same [“LINK”] comment.', 'Two endings.'],
+  hookTag: {at: 1.2, text: 'who gets the sale?'},
+  comment: {user: 'maya.k', text: 'LINK 🙏', time: '9:02 PM'},
+  left: {label: 'BY HAND', busy: 'you’re packing orders…', dm: 'hey! here’s the link 😊', sent: 'sent 11:47 PM', badge: 'Seen · no reply'},
+  right: {label: 'AUTOMATED', chip: 'keyword “LINK” ✓', dm: 'here’s the link 👉 shop/…', sent: 'sent 9:02 PM · 4 sec', row: ['maya.k', 'LINK', '9:02'], rowOk: 'lead logged'},
   captions: [
-    {at: 2.5, text: 'Add the [extras]'}, {at: 5.8, text: '[+71%] per unit'}, {at: 7.0, text: 'Now [× 500]'},
-    {at: 8.6, text: '[Hot] take:'}, {at: 10.4, text: 'Your [real] cost'},
+    {at: 2.4, text: 'By [hand]:'}, {at: 3.9, text: '[2h 45m] later'}, {at: 5.0, text: '[Automated]:'}, {at: 6.7, text: 'Lead [logged]'},
+    {at: 8.4, text: '[Hot] take:'}, {at: 10.4, text: 'Still [scrolling]'},
   ],
-  debate: 'Comparing quotes, not\nlanded cost, is\n[beginner sourcing.]',
-  payoff: {kicker: 'LANDED COST PER UNIT', value: '$6.67', formula: 'not the $3.90 on the quote', note: 'example · one unit'},
-  flow: ['product', 'shipping', 'duty', 'fees', 'payment'],
-  end: {line1: 'Price the unit', line2: 'at your door.', product: 'Supplier Sourcing System', pillSize: 36},
-  t: {steps: 2.6, stepGap: 0.6, total: 5.8, mult: 7.0, debate: 8.6, payoff: 10.4, flow: 11.4, end: 12.6},
+  debate: 'A link sent hours later\nis a link sent to\n[a stranger.]',
+  payoff: {kicker: 'COMMENT → DM WITH LINK', value: '4 sec', formula: 'not 2h 45m', note: 'example timings'},
+  flow: ['comment', 'DM + link', 'lead in sheet'],
+  end: {line1: 'Reply in seconds,', line2: 'not hours.', product: 'Comment-to-DM Automation', pillSize: 40},
+  t: {left: 2.4, clockEnd: 3.9, lateDm: 4.0, seen: 4.6, right: 5.0, chip: 5.4, plane: 5.45, dm: 5.9, row: 6.8, debate: 8.4, payoff: 10.4, flow: 11.4, end: 12.6},
 };
 // --------------------------------------------------------
 
-const ROW_TOP = 560; const ROW_H = 116; const ROW_GAP = 132; const TRACK_X = 106; const TRACK_W = 700;
+const PANEL_TOP = 480; const PANEL_W = 430; const PANEL_H = 860; const LX = 70; const RX = 540;
 
-/** Hook visual: a supplier quote card readable on frame 1; a red +71% stamp slams on, then the tag pops. */
-const QuoteCard: React.FC<{t: number}> = ({t}) => {
-  const out = clamp((t - 2.2) / 0.3); if (out >= 1) return null;
-  const q = CONFIG.quote; const on = t >= q.stampAt; const sl = backOut((t - q.stampAt) / 0.25);
-  const tg = t >= CONFIG.hookTag.at ? backOut((t - CONFIG.hookTag.at) / 0.3) : 0;
+const fmtClock = (mins: number) => { const h = Math.floor(mins / 60); const m = Math.floor(mins % 60); return `${((h - 1) % 12) + 1}:${String(m).padStart(2, '0')} PM`; };
+
+const CommentCard: React.FC = () => (
+  <div style={{position: 'absolute', left: 24, top: 96, width: PANEL_W - 48, height: 170, borderRadius: 26, background: '#221e1d', border: `2px solid ${C.line}`}}>
+    <div style={{position: 'absolute', left: 22, top: 22, width: 60, height: 60, borderRadius: '50%', background: 'linear-gradient(135deg,#e5383b,#f2a65a)'}} />
+    <div style={{position: 'absolute', left: 98, top: 20, fontSize: 28, fontWeight: 800}}>{CONFIG.comment.user} <span style={{color: C.muted, fontWeight: 600}}>· {CONFIG.comment.time}</span></div>
+    <div style={{position: 'absolute', left: 98, top: 62, fontSize: 64, fontWeight: 900, letterSpacing: -1}}>{CONFIG.comment.text}</div>
+  </div>
+);
+
+const DmBubble: React.FC<{text: string; sent: string; k: number; good: boolean}> = ({text, sent, k, good}) => (
+  <div style={{position: 'absolute', left: 24, top: 470, width: PANEL_W - 48, transform: `scale(${0.6 + 0.4 * k})`, transformOrigin: '90% 0', opacity: clamp(k * 3)}}>
+    <div style={{fontSize: 24, fontWeight: 800, color: C.muted, letterSpacing: 2, marginBottom: 8, textAlign: 'right'}}>YOUR DM</div>
+    <div style={{marginLeft: 30, background: good ? '#1f6b3e' : '#3a3433', borderRadius: '30px 30px 8px 30px', padding: '20px 24px', fontSize: 34, fontWeight: 800, lineHeight: 1.15}}>{text}</div>
+    <div style={{marginTop: 10, textAlign: 'right', fontSize: 28, fontWeight: 800, color: good ? C.green : C.red}}>{sent}</div>
+  </div>
+);
+
+const Panel: React.FC<{side: 'L' | 'R'; t: number}> = ({side, t}) => {
+  const T = CONFIG.t; const L = side === 'L';
+  const focusL = t >= T.left && t < T.right; const focusR = t >= T.right && t < T.debate;
+  const focused = L ? focusL : focusR; const other = L ? focusR : focusL;
+  const fStart = L ? T.left : T.right;
+  const fk = focused ? easeOut((t - fStart) / 0.3) : 0; const ok = other ? easeOut((t - (L ? T.right : T.left)) / 0.3) : 0;
+  const scale = 1 + 0.07 * fk - 0.06 * ok; const dim = 1 - 0.65 * ok;
+  const accent = L ? C.red : C.green;
+  const x = L ? LX : RX;
   return (
-    <div style={{position: 'absolute', inset: 0, zIndex: 20, opacity: 1 - out}}>
-      <div style={{position: 'absolute', left: 110, top: 520, width: 860, height: 520, borderRadius: 40, background: '#1c1918', border: `4px solid ${on ? C.red : C.line}`,
-        boxShadow: on ? '0 0 70px rgba(229,56,59,.3)' : '0 20px 40px rgba(0,0,0,.5)'}}>
-        <div style={{position: 'absolute', left: 44, top: 40, display: 'flex', alignItems: 'center', gap: 20}}>
-          <div style={{width: 70, height: 70, borderRadius: 18, background: '#3a3433', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40}}>📦</div>
-          <div><div style={{fontSize: 36, fontWeight: 800}}>{q.supplier}</div><div style={{fontSize: 28, fontWeight: 600, color: C.muted}}>new message · just now</div></div>
-        </div>
-        <div style={{position: 'absolute', left: 44, top: 170, fontSize: 170, fontWeight: 900, letterSpacing: -6, lineHeight: 1,
-          textDecoration: on ? `line-through ${C.red} 10px` : 'none'}}>{q.price}</div>
-        <div style={{position: 'absolute', left: 50, top: 360, fontSize: 36, fontWeight: 700, color: C.muted}}>{q.unit}</div>
-        <div style={{position: 'absolute', left: 44, top: 430, display: 'flex', gap: 14}}>
-          {['shipping?', 'duty?', 'fees?'].map((x, i) => (
-            <div key={x} style={{fontSize: 30, fontWeight: 800, color: on ? C.red : C.muted, border: `3px solid ${on ? C.red : C.line}`, borderRadius: 999, padding: '6px 20px',
-              opacity: on ? clamp((t - q.stampAt - 0.15 * i) / 0.15) : 0.5}}>{x}</div>))}
-        </div>
-        {on && <div style={{position: 'absolute', right: 40, top: 190, fontSize: 96, fontWeight: 900, color: C.red, border: `9px solid ${C.red}`, borderRadius: 20,
-          padding: '0 24px', transform: `rotate(-12deg) scale(${0.5 + 0.5 * sl})`, background: 'rgba(10,9,9,.9)', whiteSpace: 'nowrap'}}>{q.stamp}</div>}
-      </div>
-      {t >= CONFIG.hookTag.at && (
-        <div style={{position: 'absolute', left: 150, top: 1080, zIndex: 25, fontSize: 56, fontWeight: 900, color: C.bg, background: C.white, whiteSpace: 'nowrap',
-          borderRadius: 20, padding: '12px 30px', transform: `rotate(-4deg) scale(${tg})`, boxShadow: '0 20px 60px rgba(0,0,0,.6)'}}>{CONFIG.hookTag.text}</div>
-      )}
+    <div style={{position: 'absolute', left: x, top: PANEL_TOP, width: PANEL_W, height: PANEL_H, borderRadius: 40, background: C.panel, zIndex: focused ? 12 : 8,
+      border: `4px solid ${focused ? accent : C.line}`, boxShadow: focused ? `0 0 70px ${L ? 'rgba(229,56,59,.35)' : 'rgba(94,227,143,.35)'}` : 'none',
+      transform: `scale(${scale})`, transformOrigin: L ? '0% 40%' : '100% 40%', opacity: dim, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 24, top: 24, fontSize: 32, fontWeight: 900, letterSpacing: 3, color: C.bg, background: accent, borderRadius: 12, padding: '6px 16px'}}>{L ? CONFIG.left.label : CONFIG.right.label}</div>
+      <CommentCard />
+      {L ? (() => {
+        // ticking clock 9:02 PM → 11:47 PM
+        const p = easeOut((t - T.left) / (T.clockEnd - T.left - 0.1));
+        const mins = 21 * 60 + 2 + 165 * p; const late = t >= T.clockEnd;
+        return (<>
+          <div style={{position: 'absolute', left: 24, top: 300, width: PANEL_W - 48, textAlign: 'center'}}>
+            <div style={{fontSize: 84, fontWeight: 900, letterSpacing: -3, fontVariantNumeric: 'tabular-nums', color: late ? C.red : C.white,
+              transform: `scale(${late ? 1 + 0.15 * (1 - clamp((t - T.clockEnd) / 0.3)) : 1})`}}>{fmtClock(mins)}</div>
+            <div style={{fontSize: 28, fontWeight: 700, color: C.muted, marginTop: 4}}>{CONFIG.left.busy}</div>
+          </div>
+          {t >= T.lateDm && <DmBubble text={CONFIG.left.dm} sent={CONFIG.left.sent} k={backOut((t - T.lateDm) / 0.3)} good={false} />}
+          {t >= T.seen && (
+            <div style={{position: 'absolute', left: 24, top: 690, width: PANEL_W - 48, textAlign: 'center', fontSize: 40, fontWeight: 900, color: C.white,
+              background: C.red, borderRadius: 18, padding: '16px 0', transform: `rotate(-3deg) scale(${backOut((t - T.seen) / 0.3)})`}}>{CONFIG.left.badge}</div>)}
+        </>);
+      })() : (<>
+        {t >= T.chip && (
+          <div style={{position: 'absolute', left: 24, top: 320, width: PANEL_W - 48, textAlign: 'center'}}>
+            <span style={{display: 'inline-block', fontSize: 34, fontWeight: 900, color: C.green, border: `3px solid ${C.green}`, borderRadius: 999, padding: '10px 24px',
+              background: '#101a13', transform: `scale(${backOut((t - T.chip) / 0.3)})`}}>{CONFIG.right.chip}</span>
+          </div>)}
+        {t >= T.dm && <DmBubble text={CONFIG.right.dm} sent={CONFIG.right.sent} k={backOut((t - T.dm) / 0.3)} good />}
+        {t >= T.row && (() => {
+          const k = backOut((t - T.row) / 0.35);
+          return (
+            <div style={{position: 'absolute', left: 24, top: 680, width: PANEL_W - 48, transform: `translateY(${(1 - k) * 120}px)`, opacity: clamp((t - T.row) / 0.12)}}>
+              <div style={{fontSize: 24, fontWeight: 800, color: C.muted, letterSpacing: 2, marginBottom: 8}}>LEADS SHEET</div>
+              <div style={{display: 'flex', background: C.white, color: C.bg, borderRadius: 14, overflow: 'hidden', fontSize: 28, fontWeight: 800}}>
+                {CONFIG.right.row.map((c, i) => <div key={i} style={{padding: '14px 12px', borderRight: '2px solid #cfc7c1', whiteSpace: 'nowrap'}}>{c}</div>)}
+                <div style={{padding: '14px 12px', color: '#1c9a4f', whiteSpace: 'nowrap', flex: 1, textAlign: 'center'}}>✓</div>
+              </div>
+              <div style={{marginTop: 10, fontSize: 30, fontWeight: 900, color: C.green, textAlign: 'center'}}>{CONFIG.right.rowOk}</div>
+            </div>);
+        })()}
+      </>)}
     </div>
   );
 };
 
+const px = (x: number, y: number): [number, number, number] => [x - 540, 960 - y, 0];
+
+/** 3D paper plane (a flattened cone) flying from the comment to the DM on the AUTOMATED side, then a 3D block dropping into the sheet. */
+const Plane3D: React.FC<{t: number}> = ({t}) => {
+  const T = CONFIG.t; const out: React.ReactNode[] = [];
+  if (t >= T.plane && t < T.dm) {
+    const p = easeOut((t - T.plane) / (T.dm - T.plane));
+    const x = 900 - 260 * p + 120 * Math.sin(p * Math.PI); const y = 700 + 330 * p - 40 * Math.sin(p * Math.PI);
+    const [X, Y] = px(x, y);
+    out.push(<mesh key="plane" position={[X, Y, 200]} rotation={[0.6, t * 9, -1.2 + 2 * p]} scale={[1, 1.6, 0.35]}>
+      <coneGeometry args={[46, 110, 3]} />
+      <meshStandardMaterial color={C.green} emissive={C.green} emissiveIntensity={0.35} flatShading metalness={0.2} roughness={0.4} />
+    </mesh>);
+  }
+  if (t >= T.row && t < T.debate) {
+    const p = backOut((t - T.row) / 0.45); const [X, Y] = px(930, 1180 - 260 * (1 - p));
+    out.push(<mesh key="block" position={[X, Y, 200]} rotation={[0.5, 0.7 + (t - T.row) * 1.6, 0.2]} scale={p}>
+      <boxGeometry args={[70, 70, 70]} />
+      <meshStandardMaterial color={C.green} emissive={C.green} emissiveIntensity={0.3} metalness={0.4} roughness={0.25} />
+    </mesh>);
+  }
+  return <>{out}</>;
+};
+
 export const Daily: React.FC = () => {
   const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps; const T = CONFIG.t;
-  const multOn = t >= T.mult && t < T.debate + 0.2;
-  const zoom = multOn && t < T.debate ? 1 + 0.06 * easeOut((t - T.mult) / 0.35) : (t < 2.4 ? 1 + 0.04 * easeOut(t / 2.2) : 1);
-  const rowsOut = t >= T.mult ? easeOut((t - T.mult) / 0.35) : 0;
-  const lanes3d: Lane3D[] = CONFIG.steps.map((s, i) => ({y: ROW_TOP + i * ROW_GAP + ROW_H - 26, fromX: TRACK_X, maxW: TRACK_W, value: s.v, scaleMax: 3.9,
-    startS: T.steps + i * T.stepGap + 0.15, resultS: T.total, good: false}));
-  const totalOn = t >= T.total;
+  const zoom = t < 2.4 ? 1 + 0.03 * easeOut(t / 2.2) : 1;
+  const panelsOut = t >= T.payoff ? easeOut((t - T.payoff) / 0.3) : 0;
+  const tg = t >= CONFIG.hookTag.at ? backOut((t - CONFIG.hookTag.at) / 0.3) : 0;
   return (
     <AbsoluteFill style={{background: C.bg, fontFamily: FONT, color: C.white}}>
       <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '540px 800px'}}>
+        <Canvas3D zIndex={2}><Drifters /></Canvas3D>
         {CONFIG.showExampleLabel && <ExampleLabel dim={t >= T.debate && t < T.payoff} />}
-        <Hook lines={CONFIG.hook} size={100} top={160} />
-        <QuoteCard t={t} />
+        <Hook lines={CONFIG.hook} size={84} top={160} />
+        {t >= CONFIG.hookTag.at && t < 2.4 && (
+          <div style={{position: 'absolute', left: 470, top: 372, zIndex: 45, fontSize: 44, fontWeight: 900, color: C.bg, background: C.white, whiteSpace: 'nowrap',
+            borderRadius: 18, padding: '8px 24px', transform: `rotate(-4deg) scale(${tg})`, boxShadow: '0 20px 60px rgba(0,0,0,.6)',
+            opacity: 1 - clamp((t - 2.2) / 0.2)}}>{CONFIG.hookTag.text}</div>
+        )}
         <BeatCaption beats={CONFIG.captions} until={T.end} />
-        <div style={{position: 'absolute', left: 70, top: 460, width: 900, fontSize: 40, fontWeight: 600, color: '#b9b0aa', zIndex: 20,
-          opacity: (t >= 2.6 && t < T.mult ? clamp((t - 2.6) / 0.2) : 0)}}>{CONFIG.sub}</div>
-        {t >= T.steps && rowsOut < 1 && CONFIG.steps.map((s, i) => {
-          const st = T.steps + i * T.stepGap; if (t < st) return null;
-          const inK = backOut((t - st) / 0.3); const p = easeOut((t - st - 0.15) / 0.6);
-          return (
-            <div key={i} style={{position: 'absolute', left: 70, top: ROW_TOP + i * ROW_GAP, width: 900, height: ROW_H, borderRadius: 24, zIndex: 5,
-              background: C.panel, border: `3px solid ${totalOn ? '#3a2526' : C.line}`, opacity: (1 - rowsOut) * clamp((t - st) / 0.12),
-              transform: `translateX(${(1 - inK) * 160 - rowsOut * 200}px)`}}>
-              <div style={{position: 'absolute', left: 36, top: 14, fontSize: 42, fontWeight: 900, letterSpacing: -1}}>{s.label}</div>
-              <div style={{position: 'absolute', right: 36, top: 14, fontSize: 46, fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: totalOn && s.add ? C.red : C.white}}>
-                {s.add ? '+' : ''}${(s.v * clamp(p)).toFixed(2)}</div>
-              <div style={{position: 'absolute', left: 36, width: TRACK_W, bottom: 16, height: 22, borderRadius: 11, background: '#262120'}} />
-            </div>
-          );
-        })}
-        {totalOn && rowsOut < 1 && (
-          <div style={{position: 'absolute', left: 70, top: ROW_TOP + 5 * ROW_GAP + 6, width: 900, height: 130, borderRadius: 26, zIndex: 30, background: C.red,
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px', boxSizing: 'border-box',
-            transform: `scale(${backOut((t - T.total) / 0.3)})`, opacity: 1 - rowsOut, boxShadow: '0 0 60px rgba(229,56,59,.45)'}}>
-            <span style={{fontSize: 46, fontWeight: 800}}>{CONFIG.total.label}</span>
-            <span style={{fontSize: 96, fontWeight: 900, letterSpacing: -3}}>{CONFIG.total.value}</span>
+        {panelsOut < 1 && (
+          <div style={{position: 'absolute', inset: 0, opacity: 1 - panelsOut, transform: `translateY(${panelsOut * 120}px)`}}>
+            <Panel side="L" t={t} />
+            <Panel side="R" t={t} />
+            {t < T.left && (
+              <div style={{position: 'absolute', left: 505, top: 860, width: 70, height: 70, borderRadius: '50%', background: C.bg, border: `3px solid ${C.line}`, zIndex: 14,
+                display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 26, fontWeight: 900, color: C.muted}}>VS</div>
+            )}
           </div>
         )}
-        <Canvas3D zIndex={10} opacity={1 - rowsOut}>
-          <Drifters />
-          <Bars3D lanes={lanes3d.filter((l) => t >= l.startS)} />
-        </Canvas3D>
-        {multOn && (() => {
-          const k = backOut((t - T.mult) / 0.35); const b2 = t >= T.mult + 0.5 ? backOut((t - T.mult - 0.5) / 0.3) : 0;
-          return (
-            <div style={{position: 'absolute', left: 70, top: 520, width: 900, height: 600, zIndex: 30, borderRadius: 36, background: C.panel, border: `4px solid ${C.line}`,
-              textAlign: 'center', transform: `translateY(${(1 - k) * 300}px)`, opacity: clamp((t - T.mult) / 0.15)}}>
-              <div style={{marginTop: 50, fontSize: 170, fontWeight: 900, letterSpacing: -6, lineHeight: 1}}>{CONFIG.multiply.a}</div>
-                            <div style={{fontSize: 100, fontWeight: 900, letterSpacing: -3, lineHeight: 1, transform: `scale(${b2})`}}>{CONFIG.multiply.b}</div>
-              {t >= T.mult + 0.9 && <div style={{marginTop: 18, fontSize: 120, fontWeight: 900, letterSpacing: -4, lineHeight: 1, color: C.red, transform: `scale(${backOut((t - T.mult - 0.9) / 0.3)})`}}>{CONFIG.multiply.c}</div>}
-              <div style={{marginTop: 34, fontSize: 32, fontWeight: 700, color: C.muted, letterSpacing: 2}}>{CONFIG.multiply.note.toUpperCase()}</div>
-            </div>
-          );
-        })()}
+        <Canvas3D zIndex={20}><Plane3D t={t} /></Canvas3D>
         <CommentBubble text={CONFIG.debate} fromS={T.debate} toS={T.payoff} />
         {t >= T.payoff + 0.1 && t < T.end && (<>
           <Canvas3D zIndex={25}><PayoffRing cx={540} cy={720} fromS={T.payoff + 0.1} toS={T.end} r={300} /></Canvas3D>
@@ -139,20 +172,19 @@ export const Daily: React.FC = () => {
             transform: `scale(${0.9 + 0.1 * backOut((t - T.payoff - 0.1) / 0.3)})`}}>
             <div style={{fontSize: 38, fontWeight: 800, letterSpacing: 3, color: C.green}}>{CONFIG.payoff.kicker}</div>
             <div style={{fontSize: 200, fontWeight: 900, letterSpacing: -6, color: C.green, lineHeight: 1, marginTop: 14}}>{CONFIG.payoff.value}</div>
-            <div style={{fontSize: 40, fontWeight: 700, color: '#cfc7c1', marginTop: 20}}>{CONFIG.payoff.formula}</div>
+            <div style={{fontSize: 44, fontWeight: 800, color: '#cfc7c1', marginTop: 20, textDecoration: `line-through ${C.red} 5px`}}>{CONFIG.payoff.formula}</div>
             <div style={{fontSize: 32, fontWeight: 700, color: C.muted, marginTop: 8, letterSpacing: 2}}>{CONFIG.payoff.note.toUpperCase()}</div>
             {t >= T.flow && (
-              <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, marginTop: 44}}>
+              <div style={{display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 12, marginTop: 44}}>
                 {CONFIG.flow.map((f, i) => {
-                  const p = backOut((t - T.flow - i * 0.2) / 0.3); if (t < T.flow + i * 0.2) return null;
-                  return (<div key={i} style={{display: 'flex', alignItems: 'center', gap: 10}}>
-                    {i > 0 && <span style={{fontSize: 36, fontWeight: 900, color: C.green}}>+</span>}
-                    <div style={{background: '#101a13', border: `3px solid ${C.green}`, borderRadius: 999, padding: '10px 16px', fontSize: 26, fontWeight: 800,
+                  if (t < T.flow + i * 0.25) return null; const p = backOut((t - T.flow - i * 0.25) / 0.3);
+                  return (<div key={i} style={{display: 'flex', alignItems: 'center', gap: 12}}>
+                    {i > 0 && <span style={{fontSize: 40, fontWeight: 900, color: C.green}}>→</span>}
+                    <div style={{background: '#101a13', border: `3px solid ${C.green}`, borderRadius: 999, padding: '12px 22px', fontSize: 32, fontWeight: 800,
                       color: C.green, whiteSpace: 'nowrap', transform: `scale(${p})`}}>{f}</div></div>);
                 })}
               </div>
             )}
-            {t >= T.flow + 0.6 && <div style={{marginTop: 26, fontSize: 36, fontWeight: 800, color: C.green, opacity: clamp((t - T.flow - 0.6) / 0.2)}}>5 costs, every supplier, side by side</div>}
           </div>
         </>)}
       </AbsoluteFill>

@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Your supplier quote', 'isn’t your [unit cost]'],
-  sub: 'Landed cost per unit = what it costs at your door',
+  title: ['Your “LINK” comments', 'are [going cold]'],
+  sub: 'Same Instagram comment, two ways to answer it',
   rows: [
-    {label: 'Supplier quote (FOB)', value: '$3.90', note: 'the number most people compare', tone: 'mid'},
-    {label: '+ Shipping & import duty', value: '+$2.19', note: 'shipping $1.55 · duty $0.64', tone: 'bad'},
-    {label: '+ QC, packing & payment fees', value: '+$0.58', note: 'fees $0.39 · payment fee $0.19', tone: 'bad'},
-    {label: 'Gap × 500-unit order', value: '$1,385', note: '$2.77 per unit you didn’t price in', tone: 'bad'},
+    {label: 'Comment: “LINK 🙏”', value: '9:02 PM', note: 'someone wants the product, right now', tone: 'mid'},
+    {label: 'Reply by hand', value: '11:47 PM', note: '2h 45m later · seen, no reply', tone: 'bad'},
+    {label: 'Automated DM with link', value: '9:02 PM', note: 'keyword matched · sent in 4 sec', tone: 'good'},
+    {label: 'Lead logged in Google Sheet', value: '✓', note: 'username · keyword · time, every time', tone: 'good'},
   ],
-  box: {kicker: 'LANDED COST PER UNIT', value: '$6.67', right: '+71% on the quote.\nCompare suppliers\non this number.'},
-  footer: 'Supplier Sourcing System · example figures',
+  box: {kicker: 'COMMENT → DM WITH LINK', value: '4 sec', right: 'Keyword in.\nLink out.\nLead logged.'},
+  footer: 'Instagram Comment-to-DM Automation · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

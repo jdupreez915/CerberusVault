@@ -535,5 +535,20 @@
       "social/2026-12-12/cover.jpg",
       "social/2026-12-12/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-13",
+    "format": "C",
+    "product": "instagram-comment-to-dm",
+    "hook": "Same “LINK” comment. Two endings.",
+    "hook_type": "visual pattern interrupt",
+    "debate_line": "A link sent hours later is a link sent to a stranger.",
+    "trend_pattern": "Side-by-side 'noob vs pro' split comparison (@dropship animated race, 7.4x median) + bold red-banner text hooks over a software demo (vidIQ outliers, last 30 days)",
+    "three_d": "3D paper plane flying comment→DM, 3D block dropping into the leads sheet, spinning payoff ring, low-poly drifters",
+    "files": [
+      "social/2026-12-13/video.mp4",
+      "social/2026-12-13/cover.jpg",
+      "social/2026-12-13/pin.jpg"
+    ]
   }
 ]
