@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Your “LINK” comments', 'are [going cold]'],
-  sub: 'Same Instagram comment, two ways to answer it',
+  title: ['Check your stock', 'before you [scale ads]'],
+  sub: 'Same 300 units, 3 ways · sales 20 → 35/day',
   rows: [
-    {label: 'Comment: “LINK 🙏”', value: '9:02 PM', note: 'someone wants the product, right now', tone: 'mid'},
-    {label: 'Reply by hand', value: '11:47 PM', note: '2h 45m later · seen, no reply', tone: 'bad'},
-    {label: 'Automated DM with link', value: '9:02 PM', note: 'keyword matched · sent in 4 sec', tone: 'good'},
-    {label: 'Lead logged in Google Sheet', value: '✓', note: 'username · keyword · time, every time', tone: 'good'},
+    {label: 'Scaled ads, no stock check', value: '✗ day 9', note: 'sold out · ads still spending', tone: 'bad'},
+    {label: 'Reordered when it hit zero', value: '✗ 18 days', note: '18-day restock · out of stock until day 27', tone: 'bad'},
+    {label: 'Forecast first, then scaled', value: '✓ 30/30', note: 'reorder placed before the budget went up', tone: 'good'},
+    {label: 'Reorder point formula', value: '× lead time', note: 'daily sales after scaling × supplier lead time', tone: 'mid'},
   ],
-  box: {kicker: 'COMMENT → DM WITH LINK', value: '4 sec', right: 'Keyword in.\nLink out.\nLead logged.'},
-  footer: 'Instagram Comment-to-DM Automation · example figures',
+  box: {kicker: 'AT 35 SALES/DAY · REORDER AT', value: '630', right: 'units =\n35/day × 18 days.\nYou have 300.'},
+  footer: 'Ecom Operating System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
