@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Check your stock', 'before you [scale ads]'],
-  sub: 'Same 300 units, 3 ways · sales 20 → 35/day',
+  title: ['Cheaper clicks?', 'Try a [bigger basket.]'],
+  sub: 'One $39.99 order + a $12 add-on, same ad',
   rows: [
-    {label: 'Scaled ads, no stock check', value: '✗ day 9', note: 'sold out · ads still spending', tone: 'bad'},
-    {label: 'Reordered when it hit zero', value: '✗ 18 days', note: '18-day restock · out of stock until day 27', tone: 'bad'},
-    {label: 'Forecast first, then scaled', value: '✓ 30/30', note: 'reorder placed before the budget went up', tone: 'good'},
-    {label: 'Reorder point formula', value: '× lead time', note: 'daily sales after scaling × supplier lead time', tone: 'mid'},
+    {label: 'One $39.99 order, after costs', value: '$10.13', note: 'product+ship 12.70 · fees 2.66 · other 0.50 · ads 14.00', tone: 'mid'},
+    {label: '+ $12 add-on in the same cart', value: '+$8.20', note: '12.00 − 3.00 cost − 0.80 fees · $0 extra ad spend', tone: 'good'},
+    {label: 'Same +$8.20 via cheaper ads', value: '−59%', note: 'cost per purchase would need $14.00 → $5.80', tone: 'bad'},
+    {label: 'Profit per order formula', value: 'price − all', note: 'price − product − shipping − fees − refunds − ads', tone: 'mid'},
   ],
-  box: {kicker: 'AT 35 SALES/DAY · REORDER AT', value: '630', right: 'units =\n35/day × 18 days.\nYou have 300.'},
-  footer: 'Ecom Operating System · example figures',
+  box: {kicker: 'SAME $14 AD · YOU KEEP', value: '$18.33', right: 'per order\nwith the add-on.\nWas $10.13.'},
+  footer: 'Store Profit OS · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

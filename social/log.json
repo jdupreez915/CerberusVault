@@ -564,5 +564,19 @@
       "social/2026-12-14/cover.jpg",
       "social/2026-12-14/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-15",
+    "format": "B",
+    "product": "store-profit-os",
+    "hook": "Stop chasing cheaper clicks.",
+    "hook_type": "contrarian/myth-bust",
+    "debate_line": "Cheaper clicks are the hardest lever you can pull.",
+    "trend_pattern": "vidIQ outliers (last 30 days): faceless dark-screen running calculations that update step by step (@bryanwbowman 'Two brands each sell $1M…' 54.7x median; @atul_mohannyc 'Can a $120 sale leave you $85 worse off?'); borrowed as a running per-order profit breakdown, then a second calculation (+$12 add-on) changing the answer",
+    "files": [
+      "social/2026-12-15/video.mp4",
+      "social/2026-12-15/cover.jpg",
+      "social/2026-12-15/pin.jpg"
+    ]
   }
 ]
