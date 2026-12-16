@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Cheaper clicks?', 'Try a [bigger basket.]'],
-  sub: 'One $39.99 order + a $12 add-on, same ad',
+  title: ['Ad not working?', 'Find the [one broken part.]'],
+  sub: 'An example ad, scored 0–100 at each funnel stage',
   rows: [
-    {label: 'One $39.99 order, after costs', value: '$10.13', note: 'product+ship 12.70 · fees 2.66 · other 0.50 · ads 14.00', tone: 'mid'},
-    {label: '+ $12 add-on in the same cart', value: '+$8.20', note: '12.00 − 3.00 cost − 0.80 fees · $0 extra ad spend', tone: 'good'},
-    {label: 'Same +$8.20 via cheaper ads', value: '−59%', note: 'cost per purchase would need $14.00 → $5.80', tone: 'bad'},
-    {label: 'Profit per order formula', value: 'price − all', note: 'price − product − shipping − fees − refunds − ads', tone: 'mid'},
+    {label: 'Hook · first 3 seconds', value: '82 ✓', note: 'thumb-stop rate 38% · keep it', tone: 'good'},
+    {label: 'Body · the middle', value: '71 ✓', note: 'hold rate 31% · keep it', tone: 'good'},
+    {label: 'Click · CTA + offer', value: '23 ✗', note: 'CTR 0.6% · people watch, then don’t click', tone: 'bad'},
+    {label: 'Buy · landing page', value: '76 ✓', note: 'conversion 3.1% · keep it', tone: 'good'},
   ],
-  box: {kicker: 'SAME $14 AD · YOU KEEP', value: '$18.33', right: 'per order\nwith the add-on.\nWas $10.13.'},
-  footer: 'Store Profit OS · example figures',
+  box: {kicker: 'OVERALL 54/100 · VERDICT', value: 'ITERATE', right: 'Rewrite the CTA.\nKeep the rest.\nRetest.'},
+  footer: 'Ad Creative Testing System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
@@ -37,7 +37,7 @@ export const Pin: React.FC = () => (
     })}
     <div style={{position: 'absolute', left: 60, top: 1015, width: 880, height: 240, borderRadius: 28, background: C.white, color: C.bg, padding: '34px 40px'}}>
       <div style={{fontSize: 34, fontWeight: 800, letterSpacing: 3, color: '#5c5552'}}>{PIN.box.kicker}</div>
-      <div style={{fontSize: 110, fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, color: '#1c9a4f'}}>{PIN.box.value}</div>
+      <div style={{fontSize: 110, fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, color: '#c62f32'}}>{PIN.box.value}</div>
       <div style={{position: 'absolute', right: 40, top: 70, fontSize: 34, fontWeight: 700, textAlign: 'right', color: '#5c5552', lineHeight: 1.3, whiteSpace: 'pre-line'}}>{PIN.box.right}</div>
     </div>
     <div style={{position: 'absolute', left: 60, right: 60, bottom: 60, borderTop: `2px solid ${C.line}`, paddingTop: 28, display: 'flex', alignItems: 'center', gap: 22}}>

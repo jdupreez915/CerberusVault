@@ -1,10 +1,11 @@
 /**
- * DAILY VIDEO — 2026-12-15 · format B (maths breakdown) · Store Profit OS.
- * Idea (example figures): one $39.99 order keeps $10.13 after product+shipping 12.70, fees/refunds 2.66, other 0.50, ads 14.00.
- *   Add a $12 add-on to the same cart: +12.00 − 3.00 cost − 0.80 fees/refunds − $0 extra ads = +$8.20 → $18.33 kept, same $14 ad.
- *   To add $8.20 through cheaper ads instead, cost per purchase would have to fall $14.00 → $5.80 (−59%).
- * Timeline (s): 0 hook + ads-manager card · 0.4 −59%? stamp · 1.2 tag · 2.6 order rows (3D bars) · 5.2 total · 6.2 punch-in add-on panel
- *               · 8.6 debate bubble · 10.3 payoff (3D ring) · 11.3 comparison chip · 12.6 end card · 15.0 end.
+ * DAILY VIDEO — 2026-12-16 · format C (product demo) · Ad Creative Testing System.
+ * Idea: an ad that "isn't working" is usually one broken part, not four. The tool scores each funnel stage
+ *       (Hook 82 · Body 71 · Click 23 · Buy 76), overall 54/100 → ITERATE: keep the hook and body, rewrite the click (CTA + offer line).
+ *       All numbers are example figures.
+ * Timeline (s): 0 answer-first hook + 4-part strip + ITERATE badge · 2.5 strip morphs into a 2x2 grid · 3.2–5.3 parts scored (3D columns)
+ *               · 5.8 leak found (click punch-in, KEEP stamps) · 6.9 grid → strip, 3D gauge → 54 ITERATE · 9.2 debate bubble
+ *               · 11.2 payoff "1 of 4" + 3D ring + checklist · 13.2 end card · 15.7 end.
  */
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from './brand';
@@ -13,148 +14,204 @@ import {BeatCaption} from './components/BeatCaption';
 import {CommentBubble} from './components/CommentBubble';
 import {EndCard} from './components/EndCard';
 import {ExampleLabel} from './components/ExampleLabel';
-import {Canvas3D, Bars3D, Drifters, PayoffRing, type Lane3D} from './components/Lanes3D';
+import {Canvas3D, Drifters} from './components/Lanes3D';
 import {backOut, clamp, easeOut} from './components/anim';
 
-export const DAILY_SECONDS = 15;
+export const DAILY_SECONDS = 15.7;
 
 // ---------------- CONFIG (edit per day) ----------------
 const CONFIG = {
-  showExampleLabel: true,
-  hook: ['Stop chasing', '[cheaper] clicks.'],
-  card: {title: 'Cost per purchase', sub: 'your ads dashboard · today', value: '$14.00', target: 'goal: $5.80?', stampAt: 0.4, stamp: '−59%?!'},
-  hookTag: {at: 1.2, text: 'there’s an easier lever'},
-  sub: 'one $39.99 order, after everything',
-  steps: [
-    {label: 'Sale price', v: 39.99, sign: '+', good: true}, {label: 'Product + shipping', v: 12.70, sign: '−', good: false},
-    {label: 'Fees & refunds', v: 2.66, sign: '−', good: false}, {label: 'Other costs', v: 0.50, sign: '−', good: false},
-    {label: 'Ads (per sale)', v: 14.00, sign: '−', good: false},
+  hook: ['Verdict: [ITERATE.]', 'Keep the hook.', 'Fix the click.'],
+  parts: [
+    {label: 'Hook', score: 82, metric: 'thumb-stop 38%', good: true},
+    {label: 'Body', score: 71, metric: 'hold rate 31%', good: true},
+    {label: 'Click', score: 23, metric: 'CTR 0.6%', good: false},
+    {label: 'Buy', score: 76, metric: 'conv. 3.1%', good: true},
   ],
-  total: {label: '= you keep', value: '$10.13'},
-  addon: {title: 'Same cart + a $12 add-on', rows: [
-    {l: 'Add-on price', v: '+$12.00', c: 'w'}, {l: 'Its cost', v: '−$3.00', c: 'r'}, {l: 'Fees & refunds', v: '−$0.80', c: 'r'}, {l: 'Extra ad spend', v: '$0.00', c: 'g'},
-  ], result: '+$8.20', note: 'same click. same $14 ad.'},
+  overall: 54, verdict: 'ITERATE', fix: 'Rewrite the CTA + offer line.', keep: 'Keep everything else.',
   captions: [
-    {at: 2.5, text: 'One order. [Example.]'}, {at: 5.2, text: 'You keep [$10.13]'}, {at: 6.2, text: 'Add [one] item'},
-    {at: 8.6, text: '[Hot] take:'}, {at: 10.3, text: 'Same [ad]'},
+    {at: 2.5, text: 'Which part [broke]?'}, {at: 3.2, text: 'Score each [part]'}, {at: 5.8, text: 'Found the [leak]'},
+    {at: 6.9, text: 'Verdict: [54]'}, {at: 9.2, text: '[Hot] take:'}, {at: 11.2, text: 'Fix [one] part'},
   ],
-  debate: 'Cheaper clicks are the\nhardest lever [you\ncan pull.]',
-  payoff: {kicker: 'SAME $14 AD · YOU KEEP', value: '$18.33', formula: 'per order · was $10.13', note: 'example · per order with the add-on'},
-  compare: 'cheaper ads would need $14 → $5.80 per sale',
-  end: {line1: 'Grow the basket,', line2: 'not just the clicks.', product: 'Store Profit OS', pillSize: 44},
-  t: {steps: 2.6, stepGap: 0.5, total: 5.2, addon: 6.2, debate: 8.6, payoff: 10.3, compare: 11.3, end: 12.6},
+  debate: 'Scrapping a whole ad\nto fix [one weak part]\nis wasted work.',
+  payoff: {kicker: 'PARTS TO REWRITE', big: '1 of 4', rows: [
+    {n: 'Hook', a: 'keep', good: true}, {n: 'Body', a: 'keep', good: true}, {n: 'Click', a: 'rewrite CTA', good: false}, {n: 'Buy', a: 'keep', good: true}]},
+  end: {line1: 'Find the broken part.', line2: 'Fix only that.', product: 'Ad Creative Testing System', pillSize: 38},
+  t: {grid: 2.5, score: 3.2, gap: 0.7, leak: 5.8, verdict: 6.9, debate: 9.2, payoff: 11.2, end: 13.2},
 };
 // --------------------------------------------------------
 
-const ROW_TOP = 540; const ROW_H = 112; const ROW_GAP = 128; const TRACK_X = 106; const TRACK_W = 700;
+const px = (x: number, y: number): [number, number, number] => [x - 540, 960 - y, 0];
+type Box = {x: number; y: number; w: number; h: number};
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const lerpBox = (a: Box, b: Box, k: number): Box => ({x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k)});
+const strip = (i: number, y: number, h: number): Box => ({x: 70 + i * 230, y, w: 210, h});
+const grid = (i: number): Box => ({x: 70 + (i % 2) * 470, y: 470 + Math.floor(i / 2) * 400, w: 430, h: 360});
 
-/** Hook visual: an ads-dashboard card readable on frame 1; a red stamp slams on, then the tag pops. */
-const AdsCard: React.FC<{t: number}> = ({t}) => {
-  const out = clamp((t - 2.2) / 0.3); if (out >= 1) return null;
-  const q = CONFIG.card; const on = t >= q.stampAt; const sl = backOut((t - q.stampAt) / 0.25);
-  const tg = t >= CONFIG.hookTag.at ? backOut((t - CONFIG.hookTag.at) / 0.3) : 0;
-  const arrow = on ? easeOut((t - q.stampAt) / 0.5) : 0;
+/** 3D column inside a grid tile, rising to the part's score. */
+const Column3D: React.FC<{b: Box; score: number; fromS: number; leakS: number; good: boolean}> = ({b, score, fromS, leakS, good}) => {
+  const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps;
+  if (t < fromS) return null;
+  const p = easeOut((t - fromS) / 0.6); const hgt = Math.max(2, 230 * (score / 100) * p);
+  const done = t >= leakS; const color = done ? (good ? C.green : C.red) : C.white;
+  const [x, y] = px(b.x + b.w - 70, b.y + b.h - 40 - hgt / 2);
   return (
-    <div style={{position: 'absolute', inset: 0, zIndex: 20, opacity: 1 - out}}>
-      <div style={{position: 'absolute', left: 110, top: 520, width: 860, height: 520, borderRadius: 40, background: '#1c1918', border: `4px solid ${on ? C.red : C.line}`,
-        boxShadow: on ? '0 0 70px rgba(229,56,59,.3)' : '0 20px 40px rgba(0,0,0,.5)'}}>
-        <div style={{position: 'absolute', left: 44, top: 40, display: 'flex', alignItems: 'center', gap: 20}}>
-          <div style={{width: 70, height: 70, borderRadius: 18, background: '#2f6fed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40, fontWeight: 900}}>▲</div>
-          <div><div style={{fontSize: 36, fontWeight: 800}}>{q.title}</div><div style={{fontSize: 28, fontWeight: 600, color: C.muted}}>{q.sub}</div></div>
-        </div>
-        <div style={{position: 'absolute', left: 44, top: 170, fontSize: 170, fontWeight: 900, letterSpacing: -6, lineHeight: 1}}>{q.value}</div>
-        <div style={{position: 'absolute', left: 50, top: 370, fontSize: 44, fontWeight: 800, color: on ? C.red : C.muted, display: 'flex', alignItems: 'center', gap: 14}}>
-          <span style={{display: 'inline-block', transform: `translateY(${arrow * 14}px)`}}>▼</span>{q.target}</div>
-        {on && <div style={{position: 'absolute', right: 30, top: 300, fontSize: 92, fontWeight: 900, color: C.red, border: `9px solid ${C.red}`, borderRadius: 20,
-          padding: '0 22px', transform: `rotate(-12deg) scale(${0.5 + 0.5 * sl})`, background: 'rgba(10,9,9,.9)', whiteSpace: 'nowrap'}}>{q.stamp}</div>}
-      </div>
-      {t >= CONFIG.hookTag.at && (
-        <div style={{position: 'absolute', left: 150, top: 1080, zIndex: 25, fontSize: 56, fontWeight: 900, color: C.bg, background: C.white, whiteSpace: 'nowrap',
-          borderRadius: 20, padding: '12px 30px', transform: `rotate(-4deg) scale(${tg})`, boxShadow: '0 20px 60px rgba(0,0,0,.6)'}}>{CONFIG.hookTag.text}</div>
-      )}
-    </div>
+    <mesh position={[x, y, 40]} rotation={[0.25, -0.5 + 0.15 * Math.sin(t * 1.4 + b.x), 0]}>
+      <boxGeometry args={[56, hgt, 56]} />
+      <meshStandardMaterial color={color} emissive={done ? color : '#000000'} emissiveIntensity={done ? 0.3 : 0} metalness={0.3} roughness={0.3} />
+    </mesh>
   );
+};
+
+/** 3D score gauge: dim full track + coloured arc that fills to `score`, gently tilting. */
+const Gauge3D: React.FC<{cx: number; cy: number; score: number; fromS: number; color: string; r?: number}> = ({cx, cy, score, fromS, color, r = 230}) => {
+  const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps;
+  const p = easeOut((t - fromS) / 1.0);
+  const arc = Math.max(0.01, (Math.PI * 2 * score / 100) * p);
+  const [x, y] = px(cx, cy); const tilt: [number, number, number] = [0.3 * Math.sin(t * 1.1), 0.26 * Math.cos(t * 0.9), 0];
+  return (
+    <group position={[x, y, -60]} rotation={tilt} scale={backOut((t - fromS + 0.1) / 0.4)}>
+      <mesh><torusGeometry args={[r, 24, 20, 120]} /><meshStandardMaterial color="#2a2524" metalness={0.2} roughness={0.6} /></mesh>
+      <mesh rotation={[0, 0, Math.PI / 2 - arc]} position={[0, 0, 8]}>
+        <torusGeometry args={[r, 34, 24, 160, arc]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.35} metalness={0.4} roughness={0.25} />
+      </mesh>
+    </group>
+  );
+};
+
+/** Green 3D halo lying behind the payoff number: a tilted torus that wobbles and pops in (frame-driven). */
+const Halo3D: React.FC<{cx: number; cy: number; fromS: number; r?: number}> = ({cx, cy, fromS, r = 370}) => {
+  const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps;
+  if (t < fromS) return null;
+  const [x, y] = px(cx, cy);
+  return (<group position={[x, y, -150]} rotation={[1.3 + 0.08 * Math.sin(t * 2.2), 0.18 * Math.sin(t * 1.6), 0]} scale={backOut((t - fromS) / 0.45)}>
+    <mesh><torusGeometry args={[r, 16, 24, 120]} /><meshStandardMaterial color={C.green} emissive={C.green} emissiveIntensity={0.4} metalness={0.5} roughness={0.2} /></mesh>
+    {[0, 1, 2, 3, 4, 5].map((i) => { const a = t * 1.8 + (i * Math.PI) / 3;
+      return <mesh key={i} position={[Math.cos(a) * r, Math.sin(a) * r, 0]} rotation={[t + i, t * 1.3, 0]}><octahedronGeometry args={[26, 0]} />
+        <meshStandardMaterial color={C.white} flatShading /></mesh>; })}
+  </group>);
 };
 
 export const Daily: React.FC = () => {
   const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps; const T = CONFIG.t;
-  const addOn = t >= T.addon && t < T.debate + 0.2;
-  const zoom = addOn && t < T.debate ? 1 + 0.06 * easeOut((t - T.addon) / 0.35) : (t < 2.4 ? 1 + 0.04 * easeOut(t / 2.2) : 1);
-  const rowsOut = t >= T.addon ? easeOut((t - T.addon) / 0.35) : 0;
-  const lanes3d: Lane3D[] = CONFIG.steps.map((s, i) => ({y: ROW_TOP + i * ROW_GAP + ROW_H - 24, fromX: TRACK_X, maxW: TRACK_W, value: s.v, scaleMax: 39.99,
-    startS: T.steps + i * T.stepGap + 0.15, resultS: T.total, good: s.good}));
-  const totalOn = t >= T.total;
+  const kGrid = easeOut((t - T.grid) / 0.5);          // strip → grid
+  const kBack = easeOut((t - T.verdict) / 0.5);       // grid → top strip
+  const leak = t >= T.leak; const inVerdict = t >= T.verdict;
+  const boxes = CONFIG.parts.map((_, i) => lerpBox(lerpBox(strip(i, 640, 260), grid(i), kGrid), strip(i, 430, 190), kBack));
+  const big = kGrid * (1 - kBack); // how "grid-like" the tiles are (content switch)
+  const leakPunch = leak && t < T.verdict ? 1 + 0.07 * Math.sin(clamp((t - T.leak) / 0.5) * Math.PI) : 1;
+  const gFrom = T.verdict + 0.4;
+  const shown = Math.round(CONFIG.overall * easeOut((t - gFrom) / 1.0));
+  const vK = backOut((t - gFrom - 1.0) / 0.3);
+  const camPunch = t >= T.grid && t < T.grid + 0.6 ? 1 + 0.035 * Math.sin(clamp((t - T.grid) / 0.6) * Math.PI) : 1;
   return (
     <AbsoluteFill style={{background: C.bg, fontFamily: FONT, color: C.white}}>
-      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '540px 800px'}}>
-        {CONFIG.showExampleLabel && <ExampleLabel dim={t >= T.debate && t < T.payoff} />}
-        <Hook lines={CONFIG.hook} size={112} top={160} />
-        <AdsCard t={t} />
+      <AbsoluteFill style={{transform: `scale(${camPunch})`, transformOrigin: '540px 860px'}}>
+        <ExampleLabel dim={t >= T.debate && t < T.payoff} />
+        <Canvas3D zIndex={1}><Drifters /></Canvas3D>
+        <Hook lines={CONFIG.hook} size={110} />
         <BeatCaption beats={CONFIG.captions} until={T.end} />
-        <div style={{position: 'absolute', left: 70, top: 450, width: 900, fontSize: 40, fontWeight: 600, color: '#b9b0aa', zIndex: 20,
-          opacity: (t >= 2.6 && t < T.addon ? clamp((t - 2.6) / 0.2) : 0)}}>{CONFIG.sub}</div>
-        {t >= T.steps && rowsOut < 1 && CONFIG.steps.map((s, i) => {
-          const st = T.steps + i * T.stepGap; if (t < st) return null;
-          const inK = backOut((t - st) / 0.3); const p = easeOut((t - st - 0.15) / 0.6);
+
+        {/* The four parts of the ad: strip (hook) → 2x2 grid (scoring) → top strip (verdict) */}
+        {t < T.debate && CONFIG.parts.map((p, i) => {
+          const b = boxes[i];
+          const st = T.score + i * T.gap; const scored = t >= st;
+          const num = Math.round(p.score * easeOut((t - st) / 0.6));
+          const hookPhase = t < T.grid; // answer-first: statuses shown from frame 1
+          const showStatus = hookPhase || leak;
+          const bad = !p.good && showStatus;
+          const isLeak = !p.good && leak && !inVerdict;
+          const dim = leak && !inVerdict && p.good ? 0.55 : 1;
           return (
-            <div key={i} style={{position: 'absolute', left: 70, top: ROW_TOP + i * ROW_GAP, width: 900, height: ROW_H, borderRadius: 24, zIndex: 5,
-              background: C.panel, border: `3px solid ${totalOn ? (s.good ? '#25402e' : '#3a2526') : C.line}`, opacity: (1 - rowsOut) * clamp((t - st) / 0.12),
-              transform: `translateX(${(1 - inK) * 160 - rowsOut * 200}px)`}}>
-              <div style={{position: 'absolute', left: 36, top: 12, fontSize: 42, fontWeight: 900, letterSpacing: -1}}>{s.label}</div>
-              <div style={{position: 'absolute', right: 36, top: 12, fontSize: 46, fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: s.good ? C.green : (totalOn ? C.red : C.white)}}>
-                {s.sign}${(s.v * clamp(p)).toFixed(2)}</div>
-              <div style={{position: 'absolute', left: 36, width: TRACK_W, bottom: 14, height: 22, borderRadius: 11, background: '#262120'}} />
+            <div key={i} style={{position: 'absolute', left: b.x, top: b.y, width: b.w, height: b.h, borderRadius: 28, zIndex: isLeak ? 24 : 20,
+              background: bad ? '#1f1112' : C.panel, border: `4px solid ${bad ? C.red : showStatus && p.good && (leak || hookPhase) ? '#2f4a37' : C.line}`,
+              boxShadow: bad ? '0 0 60px rgba(229,56,59,.4)' : 'none', opacity: dim * (hookPhase ? 1 : 1),
+              transform: `scale(${isLeak ? leakPunch : 1})`, overflow: 'hidden'}}>
+              {/* small content (strip modes) */}
+              <div style={{position: 'absolute', inset: 0, opacity: 1 - big, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10}}>
+                <div style={{fontSize: 24, fontWeight: 800, color: C.muted, letterSpacing: 2}}>PART {i + 1}</div>
+                <div style={{fontSize: 46, fontWeight: 900}}>{p.label}</div>
+                <div style={{fontSize: 56, fontWeight: 900, color: p.good ? C.green : C.red, transform: `scale(${hookPhase ? backOut((t - 0.15 - i * 0.08) / 0.3) : 1})`}}>
+                  {p.good ? '✓' : '✗'}</div>
+              </div>
+              {/* big content (grid) */}
+              <div style={{position: 'absolute', inset: 0, opacity: big}}>
+                <div style={{position: 'absolute', left: 30, top: 22, fontSize: 46, fontWeight: 900}}>{p.label}</div>
+                <div style={{position: 'absolute', left: 30, top: 82, fontSize: 128, fontWeight: 900, letterSpacing: -5, lineHeight: 1, fontVariantNumeric: 'tabular-nums',
+                  color: leak ? (p.good ? C.green : C.red) : C.white, opacity: scored ? 1 : 0.25}}>{scored ? num : '—'}</div>
+                <div style={{position: 'absolute', left: 30, top: 222, fontSize: 32, fontWeight: 700, color: '#b9b0aa', opacity: scored ? clamp((t - st - 0.3) / 0.2) : 0}}>{p.metric}</div>
+                {leak && <div style={{position: 'absolute', left: 30, top: 282, fontSize: 32, fontWeight: 900, letterSpacing: 2, padding: '6px 18px', borderRadius: 12,
+                  background: p.good ? '#173322' : C.red, color: p.good ? C.green : C.white, transform: `scale(${backOut((t - T.leak - i * 0.06) / 0.3)})`, transformOrigin: '0 50%'}}>
+                  {p.good ? '✓ KEEP' : '✗ FIX THIS'}</div>}
+              </div>
             </div>
           );
         })}
-        {totalOn && rowsOut < 1 && (
-          <div style={{position: 'absolute', left: 70, top: ROW_TOP + 5 * ROW_GAP + 6, width: 900, height: 130, borderRadius: 26, zIndex: 30, background: C.white, color: C.bg,
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px', boxSizing: 'border-box',
-            transform: `scale(${backOut((t - T.total) / 0.3)})`, opacity: 1 - rowsOut, boxShadow: '0 0 60px rgba(239,232,226,.25)'}}>
-            <span style={{fontSize: 46, fontWeight: 800}}>{CONFIG.total.label}</span>
-            <span style={{fontSize: 96, fontWeight: 900, letterSpacing: -3}}>{CONFIG.total.value}</span>
+
+        {/* Hook phase: verdict badge under the strip (answer first) */}
+        {t < T.grid + 0.2 && (
+          <div style={{position: 'absolute', left: 0, width: 1080, top: 960, textAlign: 'center', zIndex: 25, opacity: 1 - clamp((t - T.grid) / 0.2)}}>
+            <span style={{display: 'inline-block', background: C.white, color: C.bg, fontSize: 64, fontWeight: 900, letterSpacing: 2, padding: '12px 40px', borderRadius: 20,
+              transform: `rotate(-3deg) scale(${t < 0.05 ? 1 : 1 + 0.12 * (1 - clamp((t - 0.05) / 0.3))})`}}>ITERATE · 54/100</span>
+            <div style={{fontSize: 38, fontWeight: 800, color: '#b9b0aa', marginTop: 26}}>3 parts work. 1 doesn’t.</div>
           </div>
         )}
-        <Canvas3D zIndex={10} opacity={1 - rowsOut}>
-          <Drifters />
-          <Bars3D lanes={lanes3d.filter((l) => t >= l.startS)} />
-        </Canvas3D>
-        {addOn && (() => {
-          const k = backOut((t - T.addon) / 0.35); const a = CONFIG.addon; const resAt = T.addon + 0.4 + a.rows.length * 0.25;
-          return (
-            <div style={{position: 'absolute', left: 70, top: 470, width: 900, height: 720, zIndex: 30, borderRadius: 36, background: C.panel, border: `4px solid ${t >= resAt ? C.green : C.line}`,
-              transform: `translateY(${(1 - k) * 300}px)`, opacity: clamp((t - T.addon) / 0.15), boxSizing: 'border-box', padding: '40px 44px'}}>
-              <div style={{display: 'flex', alignItems: 'center', gap: 18, fontSize: 48, fontWeight: 900, letterSpacing: -1}}>
-                <span style={{background: C.green, color: C.bg, borderRadius: 14, padding: '2px 16px'}}>+</span>{a.title}</div>
-              {a.rows.map((r, i) => {
-                const st = T.addon + 0.4 + i * 0.25; if (t < st) return null;
-                return (<div key={i} style={{display: 'flex', justifyContent: 'space-between', marginTop: 22, fontSize: 46, fontWeight: 800,
-                  transform: `translateX(${(1 - backOut((t - st) / 0.25)) * 120}px)`, opacity: clamp((t - st) / 0.12)}}>
-                  <span style={{color: '#cfc7c1'}}>{r.l}</span>
-                  <span style={{color: r.c === 'r' ? C.red : r.c === 'g' ? C.green : C.white, fontVariantNumeric: 'tabular-nums'}}>{r.v}</span></div>);
-              })}
-              {t >= resAt && (<div style={{marginTop: 30, borderTop: `3px solid ${C.line}`, paddingTop: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                transform: `scale(${backOut((t - resAt) / 0.3)})`}}>
-                <span style={{fontSize: 40, fontWeight: 800, color: C.green}}>{a.note}</span>
-                <span style={{fontSize: 110, fontWeight: 900, letterSpacing: -4, color: C.green}}>{a.result}</span></div>)}
-            </div>
-          );
-        })()}
-        <CommentBubble text={CONFIG.debate} fromS={T.debate} toS={T.payoff} />
-        {t >= T.payoff + 0.1 && t < T.end && (<>
-          <Canvas3D zIndex={25}><PayoffRing cx={540} cy={760} fromS={T.payoff + 0.1} toS={T.end} r={320} /></Canvas3D>
-          <div style={{position: 'absolute', left: 70, top: 480, width: 900, height: 660, borderRadius: 36, background: 'rgba(16,26,19,.8)', border: `4px solid ${C.green}`,
-            boxShadow: '0 0 80px rgba(94,227,143,.35)', textAlign: 'center', paddingTop: 56, zIndex: 30, opacity: clamp((t - T.payoff - 0.1) / 0.2),
-            transform: `scale(${0.9 + 0.1 * backOut((t - T.payoff - 0.1) / 0.3)})`}}>
-            <div style={{fontSize: 40, fontWeight: 800, letterSpacing: 3, color: C.green}}>{CONFIG.payoff.kicker}</div>
-            <div style={{fontSize: 210, fontWeight: 900, letterSpacing: -6, color: C.green, lineHeight: 1, marginTop: 14}}>{CONFIG.payoff.value}</div>
-            <div style={{fontSize: 42, fontWeight: 700, color: '#cfc7c1', marginTop: 20}}>{CONFIG.payoff.formula}</div>
-            <div style={{fontSize: 30, fontWeight: 700, color: C.muted, marginTop: 8, letterSpacing: 2}}>{CONFIG.payoff.note.toUpperCase()}</div>
-            {t >= T.compare && (
-              <div style={{display: 'inline-block', marginTop: 40, background: '#1f1112', border: `3px solid ${C.red}`, borderRadius: 999, padding: '16px 30px',
-                fontSize: 34, fontWeight: 800, color: C.white, whiteSpace: 'nowrap', transform: `scale(${backOut((t - T.compare) / 0.3)})`}}>{CONFIG.compare}</div>
-            )}
+
+        {/* 3D columns while in the grid */}
+        {t >= T.score && t < T.verdict + 0.3 && (
+          <Canvas3D zIndex={22} opacity={1 - kBack}>
+            {CONFIG.parts.map((p, i) => <Column3D key={i} b={boxes[i]} score={p.score} fromS={T.score + i * T.gap} leakS={T.leak} good={p.good} />)}
+          </Canvas3D>
+        )}
+
+        {/* Leak callout */}
+        {leak && t < T.verdict && (
+          <div style={{position: 'absolute', left: 0, width: 1080, top: 1290, textAlign: 'center', zIndex: 30}}>
+            <span style={{display: 'inline-block', background: C.red, color: C.white, fontSize: 46, fontWeight: 900, padding: '14px 30px', borderRadius: 18,
+              transform: `scale(${backOut((t - T.leak - 0.2) / 0.3)})`}}>leak: people watch, then don’t click</span>
           </div>
+        )}
+
+        {/* Verdict: 3D gauge + score + stamp */}
+        {inVerdict && t < T.debate && (<>
+          <Canvas3D zIndex={12}><Gauge3D cx={540} cy={880} score={CONFIG.overall} fromS={gFrom} color={C.red} /></Canvas3D>
+          <div style={{position: 'absolute', left: 0, width: 1080, top: 775, textAlign: 'center', zIndex: 24, opacity: clamp((t - gFrom) / 0.15)}}>
+            <div style={{fontSize: 180, fontWeight: 900, letterSpacing: -7, lineHeight: 1, fontVariantNumeric: 'tabular-nums'}}>{shown}</div>
+            <div style={{fontSize: 38, fontWeight: 800, color: C.muted, marginTop: 2}}>/ 100 overall</div>
+          </div>
+          {t >= gFrom + 1.0 && (
+            <div style={{position: 'absolute', left: 0, width: 1080, top: 1150, textAlign: 'center', zIndex: 26}}>
+              <div style={{display: 'inline-block', background: C.white, color: C.bg, fontSize: 84, fontWeight: 900, letterSpacing: 2, padding: '10px 46px', borderRadius: 22,
+                transform: `rotate(-3deg) scale(${1.6 - 0.6 * vK})`, opacity: clamp((t - gFrom - 1.0) / 0.08)}}>{CONFIG.verdict}</div>
+              <div style={{fontSize: 42, fontWeight: 900, color: C.white, marginTop: 28, opacity: clamp((t - gFrom - 1.3) / 0.2)}}>{CONFIG.fix}</div>
+              <div style={{fontSize: 38, fontWeight: 700, color: '#b9b0aa', marginTop: 8, opacity: clamp((t - gFrom - 1.5) / 0.2)}}>{CONFIG.keep}</div>
+            </div>
+          )}
+        </>)}
+
+        <CommentBubble text={CONFIG.debate} fromS={T.debate} toS={T.payoff} />
+
+        {/* Payoff: 1 of 4 + ring + checklist */}
+        {t >= T.payoff + 0.1 && t < T.end && (<>
+          <Canvas3D zIndex={25}><Halo3D cx={540} cy={665} fromS={T.payoff + 0.1} /></Canvas3D>
+          <div style={{position: 'absolute', left: 0, width: 1080, top: 330, textAlign: 'center', zIndex: 30, opacity: clamp((t - T.payoff - 0.1) / 0.15)}}>
+            <div style={{fontSize: 38, fontWeight: 800, letterSpacing: 4, color: C.green}}>{CONFIG.payoff.kicker}</div>
+            <div style={{marginTop: 40, fontSize: 190, fontWeight: 900, letterSpacing: -7, lineHeight: 1.05, color: C.green, textShadow: '0 0 40px rgba(94,227,143,.45)',
+              transform: `scale(${0.8 + 0.2 * backOut((t - T.payoff - 0.1) / 0.35)})`}}>{CONFIG.payoff.big}</div>
+          </div>
+          {CONFIG.payoff.rows.map((r, i) => {
+            const at = T.payoff + 0.4 + i * 0.22; if (t < at) return null;
+            const k = backOut((t - at) / 0.3);
+            return (
+              <div key={i} style={{position: 'absolute', left: 110, top: 900 + i * 108, width: 860, height: 92, borderRadius: 20, zIndex: 30, display: 'flex', alignItems: 'center',
+                padding: '0 34px', background: r.good ? C.panel : '#1f1112', border: `3px solid ${r.good ? C.line : C.red}`, opacity: clamp((t - at) / 0.1),
+                transform: `translateX(${(1 - k) * 120}px)`}}>
+                <div style={{fontSize: 46, fontWeight: 900}}>{r.n}</div>
+                <div style={{marginLeft: 'auto', fontSize: 42, fontWeight: 900, color: r.good ? C.green : C.red}}>{r.good ? '✓ ' : '✎ '}{r.a}</div>
+              </div>
+            );
+          })}
         </>)}
       </AbsoluteFill>
       <EndCard fromS={T.end} {...CONFIG.end} />

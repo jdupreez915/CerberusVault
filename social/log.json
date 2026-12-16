@@ -578,5 +578,19 @@
       "social/2026-12-15/cover.jpg",
       "social/2026-12-15/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "format": "C",
+    "product": "ad-creative-testing-system",
+    "hook": "Verdict: ITERATE. Keep the hook. Fix the click.",
+    "hook_type": "answer-first/curiosity",
+    "debate_line": "Scrapping a whole ad to fix one weak part is wasted work.",
+    "trend_pattern": "Bold red banner hook readable instantly + itemised list where each item highlights as it is revealed (funnel-stage list outliers, e.g. '30 winning ad formats for each funnel', 'NEVER send ads to a product page without...'); vidIQ IG/TikTok outlier search, last 30 days",
+    "files": {
+      "video.mp4": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-16/video.mp4",
+      "cover.jpg": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-16/cover.jpg",
+      "pin.jpg": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-16/pin.jpg"
+    }
   }
 ]
