@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Ad not working?', 'Find the [one broken part.]'],
-  sub: 'An example ad, scored 0–100 at each funnel stage',
+  title: ['Gifting to creators?', 'Give every box a [code].'],
+  sub: 'Same 10 PR packages, sent 3 ways (example)',
   rows: [
-    {label: 'Hook · first 3 seconds', value: '82 ✓', note: 'thumb-stop rate 38% · keep it', tone: 'good'},
-    {label: 'Body · the middle', value: '71 ✓', note: 'hold rate 31% · keep it', tone: 'good'},
-    {label: 'Click · CTA + offer', value: '23 ✗', note: 'CTR 0.6% · people watch, then don’t click', tone: 'bad'},
-    {label: 'Buy · landing page', value: '76 ✓', note: 'conversion 3.1% · keep it', tone: 'good'},
+    {label: 'Gifted, no code', value: '0 traced ✗', note: 'they posted · no way to see who bought', tone: 'bad'},
+    {label: 'Code, no follow-up', value: '9 orders ✗', note: '3 of 10 posted · nobody chased the rest', tone: 'bad'},
+    {label: 'Code + follow-up queue', value: '26 orders ✓', note: 'chased on day 7 · 3.07x ROAS', tone: 'good'},
+    {label: 'Next step', value: 'per creator', note: 'Rebook · Test again · Drop, from code orders', tone: 'mid'},
   ],
-  box: {kicker: 'OVERALL 54/100 · VERDICT', value: 'ITERATE', right: 'Rewrite the CTA.\nKeep the rest.\nRetest.'},
-  footer: 'Ad Creative Testing System · example figures',
+  box: {kicker: 'CODE + FOLLOW-UP · VERDICT', value: 'REBOOK', right: 'No code,\nno verdict.\nTrack every box.'},
+  footer: 'Influencer & UGC Outreach CRM · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
@@ -22,7 +22,7 @@ const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[
 export const Pin: React.FC = () => (
   <AbsoluteFill style={{background: C.bg, color: C.white, fontFamily: FONT}}>
     {PIN.example && <div style={{position: 'absolute', left: 60, top: 56, fontSize: 24, fontWeight: 800, letterSpacing: 3, background: C.white, color: C.bg, padding: '8px 14px', borderRadius: 8}}>EXAMPLE FIGURES</div>}
-    <div style={{position: 'absolute', left: 60, top: 120, width: 880, fontSize: 76, fontWeight: 900, lineHeight: 1.05, letterSpacing: -3}}>{PIN.title.map((l, i) => <div key={i}>{red(l)}</div>)}</div>
+    <div style={{position: 'absolute', left: 60, top: 120, width: 880, fontSize: 72, fontWeight: 900, lineHeight: 1.05, letterSpacing: -3}}>{PIN.title.map((l, i) => <div key={i}>{red(l)}</div>)}</div>
     <div style={{position: 'absolute', left: 60, top: 345, fontSize: 34, fontWeight: 600, color: '#b9b0aa'}}>{PIN.sub}</div>
     {PIN.rows.map((r, i) => {
       const bad = r.tone === 'bad'; const good = r.tone === 'good';

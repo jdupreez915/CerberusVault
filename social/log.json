@@ -592,5 +592,19 @@
       "cover.jpg": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-16/cover.jpg",
       "pin.jpg": "https://raw.githubusercontent.com/jdupreez915/CerberusVault/main/social/2026-12-16/pin.jpg"
     }
+  },
+  {
+    "date": "2026-12-17",
+    "format": "A",
+    "product": "influencer-ugc-crm",
+    "hook": "Stop gifting product without a code.",
+    "hook_type": "contrarian/myth-bust",
+    "debate_line": "Gifting without a code isn’t marketing. It’s a donation.",
+    "trend_pattern": "vidIQ outliers (last 30 days): holiday 'PR package' / gifting small-business reels (@notyouraveragemother.shop 221x median) + number/dashboard-first openers; borrowed the PR-package visual as the frame-1 hook card, no content copied",
+    "files": [
+      "social/2026-12-17/video.mp4",
+      "social/2026-12-17/cover.jpg",
+      "social/2026-12-17/pin.jpg"
+    ]
   }
 ]
