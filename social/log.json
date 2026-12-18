@@ -606,5 +606,19 @@
       "social/2026-12-17/cover.jpg",
       "social/2026-12-17/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "format": "B",
+    "product": "ecom-command-center",
+    "hook": "Order #70 is your first real profit.",
+    "hook_type": "answer-first/curiosity",
+    "debate_line": "Your first 69 orders each month pay your bills. Not you.",
+    "trend_pattern": "Faceless step-by-step profit breakdown with labelled bars and one end number (contribution-margin / 'same sales, who keeps more' reels, Nov–Dec 2026 outliers)",
+    "files": [
+      "social/2026-12-18/video.mp4",
+      "social/2026-12-18/cover.jpg",
+      "social/2026-12-18/pin.jpg"
+    ]
   }
 ]
