@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Which order is your', 'first real [profit]?'],
-  sub: 'Monthly break-even for an example store',
+  title: ['How long will your', '[cash] last in January?'],
+  sub: 'Cash runway for an example store',
   rows: [
-    {label: 'Fixed costs / month', value: '$709', note: 'Shopify $39 · apps $210 · email+tools $60 · VA $400', tone: 'bad'},
-    {label: 'Profit per order', value: '$10.13', note: 'after product, shipping, fees and ads', tone: 'mid'},
-    {label: '$709 ÷ $10.13', value: '69.99', note: 'orders #1–69 just cover the bills', tone: 'bad'},
-    {label: 'Drop $110 of unused apps', value: 'order #60', note: 'same store · 10 fewer orders to break even', tone: 'good'},
+    {label: 'Cash in bank after December', value: '$9,000', note: 'feels like plenty', tone: 'mid'},
+    {label: 'December burn / week', value: '9 weeks', note: '+$2,400 gross profit · −$1,200 ads · −$2,200 fixed', tone: 'mid'},
+    {label: 'January burn / week', value: '5 weeks', note: 'sales −25% → $1,800 gross profit · returns −$200 → −$1,800/wk', tone: 'bad'},
+    {label: 'What-if: ads $1,200 → $900', value: '6 weeks', note: 'same cash · one extra week of runway', tone: 'good'},
   ],
-  box: {kicker: 'MONTHLY BREAK-EVEN · EXAMPLE', value: 'ORDER #70', right: 'Fixed costs\n÷ profit\nper order.'},
-  footer: 'Ecom Command Center · example figures',
+  box: {kicker: 'JANUARY RUNWAY · EXAMPLE', value: '5 WEEKS', right: 'Cash\n÷ weekly\nburn.'},
+  footer: 'Store Profit OS · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
