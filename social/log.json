@@ -642,5 +642,27 @@
    "social/2026-12-19/cover.jpg",
    "social/2026-12-19/pin.jpg"
   ]
+ },
+ {
+  "date": "2026-12-20",
+  "format": "A",
+  "product": "supplier-sourcing-system",
+  "hook": "Stop judging suppliers by the sample.",
+  "hook_type": "contrarian/myth-bust",
+  "debate_line": "The sample is their best unit. Not their average one.",
+  "trend_pattern": "vidIQ outliers (last 30 days): 'Alibaba No, Amazon No, AliExpress No… → one yes' rapid debunk-then-single-answer (@easonzhang815, 10,000x+ median) + supplier red-flag/'knows you're a beginner' listicles (@youngcrownofficial_ 34.6x, @jamesxdeverell 44.4x); borrowed as two red ✗ supplier picks then one green ✓, with a frame-1 five-star sample card stamped '1 UNIT?'",
+  "angle": "Same product, three supplier picks: by the sample → Dallas Prime $9.89 landed, margin gone ✗; by the cheapest quote → Yiwu Homeline $5.64, grade D, late + defects ✗; landed cost + grade → Shenzhen Brightway $6.67, grade B ✓ (all example figures)",
+  "hooks_considered": [
+   "Dropshippers picking a supplier this week:",
+   "The pick: $6.67. Not the cheapest.",
+   "Stop judging suppliers by the sample.",
+   "5-star sample. 1-star supplier."
+  ],
+  "3d": "Three.js Bars3D landed-cost bars per lane (red/green on verdict) + PayoffRing behind $6.67 + Drifters",
+  "files": [
+   "social/2026-12-20/video.mp4",
+   "social/2026-12-20/cover.jpg",
+   "social/2026-12-20/pin.jpg"
+  ]
  }
 ]

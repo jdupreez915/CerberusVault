@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['How long will your', '[cash] last in January?'],
-  sub: 'Cash runway for an example store',
+  title: ['Don’t pick a supplier', 'by the [sample]'],
+  sub: 'Same product, three supplier picks · example',
   rows: [
-    {label: 'Cash in bank after December', value: '$9,000', note: 'feels like plenty', tone: 'mid'},
-    {label: 'December burn / week', value: '9 weeks', note: '+$2,400 gross profit · −$1,200 ads · −$2,200 fixed', tone: 'mid'},
-    {label: 'January burn / week', value: '5 weeks', note: 'sales −25% → $1,800 gross profit · returns −$200 → −$1,800/wk', tone: 'bad'},
-    {label: 'What-if: ads $1,200 → $900', value: '6 weeks', note: 'same cash · one extra week of runway', tone: 'good'},
+    {label: 'Picked by the sample', value: '$9.89', note: 'Dallas Prime · lovely sample · margin gone', tone: 'bad'},
+    {label: 'Picked by the cheapest quote', value: '$5.64', note: 'Yiwu Homeline · grade D · late + defects', tone: 'bad'},
+    {label: 'Landed cost + supplier grade', value: '$6.67', note: 'Shenzhen Brightway · grade B · recommended', tone: 'good'},
+    {label: 'Landed cost =', value: '', note: 'product + shipping + duty + fees + payment fee', tone: 'mid'},
   ],
-  box: {kicker: 'JANUARY RUNWAY · EXAMPLE', value: '5 WEEKS', right: 'Cash\n÷ weekly\nburn.'},
-  footer: 'Store Profit OS · example figures',
+  box: {kicker: 'THE PICK · EXAMPLE', value: '$6.67', right: 'Not the\ncheapest.\nThe best.'},
+  footer: 'Supplier Sourcing System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
