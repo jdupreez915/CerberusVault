@@ -664,5 +664,27 @@
    "social/2026-12-20/cover.jpg",
    "social/2026-12-20/pin.jpg"
   ]
+ },
+ {
+  "date": "2026-12-21",
+  "format": "B",
+  "product": "ecom-operating-system",
+  "hook": "$2,040 is sitting on your shelf.",
+  "hook_type": "answer-first/curiosity",
+  "debate_line": "Unsold stock isn’t an asset. It’s frozen cash.",
+  "trend_pattern": "vidIQ IG/TikTok outliers (last 30 days): frame-1 object count + animated icon grid with a question ('50 HOODIES. How many of each size?', @thenynes.co 345x) and step-by-step margin breakdown bars ('Two brands each sell $1M…', @bryanwbowman 57.6x); borrowed as a frame-1 3D carton stack with '$2,040' hook, then a per-product cash → days-of-cover breakdown",
+  "angle": "Leftover Q4 stock priced in cash: lamps 120 × $8.50 = $1,020, mugs 90 × $6.00 = $540, cases 160 × $3.00 = $480 = $2,040; days of cover (units ÷ sold per day): 60 / 180 / 53, overall 67 days hides the dead mug → skip the mug reorder (all example figures)",
+  "hooks_considered": [
+   "Shopify owners with leftover holiday stock:",
+   "$2,040 is sitting on your shelf.",
+   "Your stock isn’t money. Yet.",
+   "Your shelf, priced in cash."
+  ],
+  "3d": "new Crates3D: 24 low-poly 3D cartons on a shelf (hook) + Bars3D cash then days-of-cover bars (red/green verdict) + PayoffRing behind 180 days + Drifters",
+  "files": [
+   "social/2026-12-21/video.mp4",
+   "social/2026-12-21/cover.jpg",
+   "social/2026-12-21/pin.jpg"
+  ]
  }
 ]

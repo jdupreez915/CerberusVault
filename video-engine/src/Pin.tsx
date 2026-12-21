@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Don’t pick a supplier', 'by the [sample]'],
-  sub: 'Same product, three supplier picks · example',
+  title: ['Leftover stock?', 'Count [days of cover]'],
+  sub: 'Days of cover = units ÷ sold per day · example',
   rows: [
-    {label: 'Picked by the sample', value: '$9.89', note: 'Dallas Prime · lovely sample · margin gone', tone: 'bad'},
-    {label: 'Picked by the cheapest quote', value: '$5.64', note: 'Yiwu Homeline · grade D · late + defects', tone: 'bad'},
-    {label: 'Landed cost + supplier grade', value: '$6.67', note: 'Shenzhen Brightway · grade B · recommended', tone: 'good'},
-    {label: 'Landed cost =', value: '', note: 'product + shipping + duty + fees + payment fee', tone: 'mid'},
+    {label: 'Desk lamps · 120 × $8.50', value: '60 days', note: '$1,020 of stock · sells 2 a day', tone: 'good'},
+    {label: 'Mugs · 90 × $6.00', value: '180 days', note: '$540 frozen · sells 0.5 a day · dead stock', tone: 'bad'},
+    {label: 'Phone cases · 160 × $3.00', value: '53 days', note: '$480 of stock · sells 3 a day', tone: 'good'},
+    {label: 'On the shelf', value: '$2,040', note: '370 units · overall 67 days hides the dead one', tone: 'mid'},
   ],
-  box: {kicker: 'THE PICK · EXAMPLE', value: '$6.67', right: 'Not the\ncheapest.\nThe best.'},
-  footer: 'Supplier Sourcing System · example figures',
+  box: {kicker: 'THE CALL · EXAMPLE', value: 'Skip it', right: 'Don’t reorder\nthe 180-day\nmug.'},
+  footer: 'Ecom Operating System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
@@ -28,7 +28,7 @@ export const Pin: React.FC = () => (
       const bad = r.tone === 'bad'; const good = r.tone === 'good';
       return (
         <div key={i} style={{position: 'absolute', left: 60, top: 425 + i * 140, width: 880, height: 124, borderRadius: 24, padding: '18px 30px',
-          border: `3px solid ${good ? C.green : C.line}`, background: good ? 'rgba(16,40,24,.95)' : C.panel, boxShadow: good ? '0 0 50px rgba(94,227,143,.3)' : 'none'}}>
+          border: `3px solid ${good ? C.green : bad ? C.red : C.line}`, background: good ? 'rgba(16,40,24,.95)' : bad ? 'rgba(40,16,18,.95)' : C.panel, boxShadow: good ? '0 0 50px rgba(94,227,143,.3)' : 'none'}}>
           <div style={{fontSize: 40, fontWeight: 900}}>{r.label}</div>
           <div style={{position: 'absolute', right: 30, top: 20, fontSize: 42, fontWeight: 800, color: bad ? C.red : r.tone === 'mid' ? C.white : C.green}}>{r.value}</div>
           <div style={{fontSize: 26, fontWeight: 700, color: good ? '#a8f0c2' : C.muted, marginTop: 4}}>{r.note}</div>
