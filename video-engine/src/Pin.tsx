@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Leftover stock?', 'Count [days of cover]'],
-  sub: 'Days of cover = units ÷ sold per day · example',
+  title: ['Revenue up 50%.', '[Profit down 68%.]'],
+  sub: 'Weekly P&L · week 1 → week 2 · example',
   rows: [
-    {label: 'Desk lamps · 120 × $8.50', value: '60 days', note: '$1,020 of stock · sells 2 a day', tone: 'good'},
-    {label: 'Mugs · 90 × $6.00', value: '180 days', note: '$540 frozen · sells 0.5 a day · dead stock', tone: 'bad'},
-    {label: 'Phone cases · 160 × $3.00', value: '53 days', note: '$480 of stock · sells 3 a day', tone: 'good'},
-    {label: 'On the shelf', value: '$2,040', note: '370 units · overall 67 days hides the dead one', tone: 'mid'},
+    {label: 'Orders · $39.99 each', value: '100 → 150', note: 'record sales week', tone: 'good'},
+    {label: 'Revenue', value: '$3,999 → $5,999', note: '+50% · the screenshot everyone posts', tone: 'good'},
+    {label: 'Ads per order', value: '$14 → $22', note: '+$8 per order as the budget scaled', tone: 'bad'},
+    {label: 'Profit', value: '$1,013 → $320', note: '−68% · same product, same price', tone: 'bad'},
   ],
-  box: {kicker: 'THE CALL · EXAMPLE', value: 'Skip it', right: 'Don’t reorder\nthe 180-day\nmug.'},
-  footer: 'Ecom Operating System · example figures',
+  box: {kicker: 'WEEK 2 · PROFIT PER ORDER', value: '$2.13', right: 'was $10.13\nin week 1.\nCheck this first.'},
+  footer: 'Ecom Command Center · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

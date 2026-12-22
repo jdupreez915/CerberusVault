@@ -686,5 +686,27 @@
    "social/2026-12-21/cover.jpg",
    "social/2026-12-21/pin.jpg"
   ]
+ },
+ {
+  "date": "2026-12-22",
+  "format": "C",
+  "product": "ecom-command-center",
+  "hook": "Stop celebrating your revenue screenshot.",
+  "hook_type": "contrarian/myth-bust",
+  "debate_line": "Your best sales week can be your worst profit week.",
+  "trend_pattern": "vidIQ IG/TikTok outliers (last 30 days): frame-1 Shopify dashboard with rapid sales-notification pop-ups ('Just run ads bro', @courle5 41.5x) and revenue-vs-kept framing ('Two brands each sell $1M… one keeps $50,000', @bryanwbowman 58x); borrowed as a frame-1 sales tile + order pings + 3D coin stack, then the weekly P&L demo showing what was kept",
+  "angle": "Record week that made less: wk1 100 orders × $39.99 = $3,999, ads $14/order → $10.13/order → $1,013; wk2 150 orders = $5,999 (+50%), ads $22/order → $2.13/order → $320 (−68%). Weekly P&L view flags ads per order (all example figures)",
+  "hooks_considered": [
+   "Shopify owners after a record week:",
+   "Best sales week. Worst profit week.",
+   "Stop celebrating your revenue screenshot.",
+   "Revenue ↑. Profit ↓. Same week."
+  ],
+  "3d": "new Coins3D: growing 3D coin stack behind the sales pings (hook) + Bars3D week 1 vs week 2 profit bars (green/red) + red PayoffRing behind $2.13 + Drifters",
+  "files": [
+   "social/2026-12-22/video.mp4",
+   "social/2026-12-22/cover.jpg",
+   "social/2026-12-22/pin.jpg"
+  ]
  }
 ]

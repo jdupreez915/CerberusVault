@@ -39,13 +39,13 @@ const Drifters: React.FC = () => {
 };
 
 /** Spinning green ring for a payoff number (centre in page pixels). */
-export const PayoffRing: React.FC<{cx: number; cy: number; fromS: number; toS: number; r?: number}> = ({cx, cy, fromS, toS, r = 230}) => {
+export const PayoffRing: React.FC<{cx: number; cy: number; fromS: number; toS: number; r?: number; color?: string}> = ({cx, cy, fromS, toS, r = 230, color = C.green}) => {
   const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps;
   if (t < fromS || t >= toS) return null;
   const s = backOut((t - fromS) / 0.4); const [x, y] = px(cx, cy);
   return (<mesh position={[x, y, -100]} rotation={[0.9, t * 2, 0]} scale={s}>
     <torusGeometry args={[r, 14, 24, 96]} />
-    <meshStandardMaterial color={C.green} emissive={C.green} emissiveIntensity={0.4} metalness={0.5} roughness={0.2} />
+    <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.4} metalness={0.5} roughness={0.2} />
   </mesh>);
 };
 
