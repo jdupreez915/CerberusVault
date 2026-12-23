@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Revenue up 50%.', '[Profit down 68%.]'],
-  sub: 'Weekly P&L · week 1 → week 2 · example',
+  title: ['47 “LINK” comments.', 'Only [one way] works.'],
+  sub: 'Same 47 comments, three ways to reply · example',
   rows: [
-    {label: 'Orders · $39.99 each', value: '100 → 150', note: 'record sales week', tone: 'good'},
-    {label: 'Revenue', value: '$3,999 → $5,999', note: '+50% · the screenshot everyone posts', tone: 'good'},
-    {label: 'Ads per order', value: '$14 → $22', note: '+$8 per order as the budget scaled', tone: 'bad'},
-    {label: 'Profit', value: '$1,013 → $320', note: '−68% · same product, same price', tone: 'bad'},
+    {label: 'Link pasted in the reply', value: '0', note: 'Instagram comment links aren’t tappable', tone: 'bad'},
+    {label: 'DM by hand, later', value: '18', note: 'sent hours later · then you gave up', tone: 'bad'},
+    {label: 'Keyword → auto-DM', value: '47', note: 'link sent privately in seconds · lead logged', tone: 'good'},
+    {label: 'How it works', value: '', note: 'comment keyword → private DM with link → Google Sheet', tone: 'mid'},
   ],
-  box: {kicker: 'WEEK 2 · PROFIT PER ORDER', value: '$2.13', right: 'was $10.13\nin week 1.\nCheck this first.'},
-  footer: 'Ecom Command Center · example figures',
+  box: {kicker: 'WORKING LINKS SENT · EXAMPLE', value: '47/47', right: 'Don’t reply\nwith the link.\nDM it.'},
+  footer: 'Instagram Comment-to-DM Automation · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

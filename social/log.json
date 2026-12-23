@@ -708,5 +708,27 @@
    "social/2026-12-22/cover.jpg",
    "social/2026-12-22/pin.jpg"
   ]
+ },
+ {
+  "date": "2026-12-23",
+  "format": "A",
+  "product": "instagram-comment-to-dm",
+  "hook": "47 “LINK” comments. 47 leads logged.",
+  "hook_type": "answer-first/curiosity",
+  "debate_line": "A link in the comments is a dead link.",
+  "trend_pattern": "vidIQ IG/TikTok outliers (last 30 days): comment-prompt reels with comments as the visual ('Put your logo in the comments', @loobe.in 28x; 'Comment MARKETING', @sabrina_ramonov) and reply-to-comment overlays (@heatherxo20 35x); borrowed as frame-1 'LINK' comment chips popping over the three lanes",
+  "angle": "Same 47 'LINK' comments, three ways: link pasted in the reply → 0 tappable (IG comment links aren't clickable) ✗; DM by hand → 18 sent hours later then gave up ✗; keyword → auto-DM → 47 DMs, 47 leads logged ✓ (all example figures)",
+  "hooks_considered": [
+   "Store owners asking for “LINK” comments:",
+   "47 “LINK” comments. 47 leads logged.",
+   "Stop pasting your link in the replies.",
+   "3 ways to send your link. 1 works."
+  ],
+  "3d": "Bars3D lane bars (red/green) + Drifters low-poly shapes + green PayoffRing behind 47/47",
+  "files": [
+   "social/2026-12-23/video.mp4",
+   "social/2026-12-23/cover.jpg",
+   "social/2026-12-23/pin.jpg"
+  ]
  }
 ]
