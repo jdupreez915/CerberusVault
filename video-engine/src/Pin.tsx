@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['47 “LINK” comments.', 'Only [one way] works.'],
-  sub: 'Same 47 comments, three ways to reply · example',
+  title: ['Same product.', '[+$5] on the price.'],
+  sub: 'One order, before and after · example',
   rows: [
-    {label: 'Link pasted in the reply', value: '0', note: 'Instagram comment links aren’t tappable', tone: 'bad'},
-    {label: 'DM by hand, later', value: '18', note: 'sent hours later · then you gave up', tone: 'bad'},
-    {label: 'Keyword → auto-DM', value: '47', note: 'link sent privately in seconds · lead logged', tone: 'good'},
-    {label: 'How it works', value: '', note: 'comment keyword → private DM with link → Google Sheet', tone: 'mid'},
+    {label: 'Sold at $39.99', value: '$10.13', note: '−$12.70 product+ship · −$2.66 fees · −$0.50 · −$14 ads', tone: 'mid'},
+    {label: 'Sold at $44.99', value: '$14.80', note: 'fees rise to $2.99 · every other cost the same', tone: 'good'},
+    {label: 'Same gain via ads', value: '−33%', note: 'your CPA would need to drop $14.00 → $9.33', tone: 'bad'},
+    {label: 'The catch', value: '', note: 'only if your conversion rate holds · test it', tone: 'mid'},
   ],
-  box: {kicker: 'WORKING LINKS SENT · EXAMPLE', value: '47/47', right: 'Don’t reply\nwith the link.\nDM it.'},
-  footer: 'Instagram Comment-to-DM Automation · example figures',
+  box: {kicker: 'PROFIT PER ORDER · EXAMPLE', value: '+46%', right: 'Test the price\nbefore you\ncut the ads.'},
+  footer: 'Store Profit OS · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);

@@ -1,11 +1,12 @@
 /**
- * DAILY VIDEO — 2026-12-23 · format A (three rows) · Instagram Comment-to-DM Automation.
- * Idea (example figures): the same 47 "LINK" comments handled three ways. Link pasted in the replies → 0 clickable (IG comment links
- *   aren't tappable) ✗ · DM by hand → 18 sent, hours later, then you gave up ✗ · keyword → auto-DM → 47 DMs sent, 47 leads logged ✓.
- * Trend borrowed: frame-1 comment overlays / "comment X below" prompts (@loobe.in 28x, @sabrina_ramonov "Comment MARKETING", TikTok
- *   reply-to-comment overlays @heatherxo20 35x) — vidIQ IG/TikTok outliers, last 30 days.
- * Timeline (s): 0 hook + lanes on screen + LINK comment chips popping · 2.4 caption · 2.7 3D bars grow (0.6 gap) · 5.0 verdicts
- *               · 6.6 punch-in on lane 1 + badge · 8.2 debate bubble · 10.2 payoff 47/47 (3D ring) · 11.2 flow strip · 12.6 end card · 15.0 end.
+ * DAILY VIDEO — 2026-12-24 · format B (maths breakdown) · Store Profit OS (what-if: price vs CPA).
+ * Idea (example figures): $39.99 sale − $12.70 product+shipping − $2.66 fees/refunds − $0.50 other − $14.00 ads = $10.13 kept.
+ *   What-if +$5 price → $44.99: fees scale to $2.99 → $14.80 kept (+$4.67, +46%). Matching that by cutting ads means CPA $14.00 → $9.33 (−33%).
+ *   Caveat on screen: only if conversion holds — test it.
+ * Trend borrowed: "SAME T-SHIRT. WHO EARNS MORE?" same-product comparison (@valorgi) + step-by-step margin breakdown bars
+ *   (@bryanwbowman, 59x) — vidIQ IG/TikTok outliers, last 30 days.
+ * Timeline (s): 0 hook + price tag + 3D coin stack · 0.3 "+$5?" sticker · 1.2 note · 2.4 rows · 2.7.. values + 3D bars · 4.8 total
+ *               · 5.6 flip to $44.99 · 7.2 punch-in on total + badge · 8.6 debate bubble · 10.6 payoff (3D ring) · 12.5 end card · 15.0 end.
  */
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT} from './brand';
@@ -15,117 +16,126 @@ import {CommentBubble} from './components/CommentBubble';
 import {EndCard} from './components/EndCard';
 import {ExampleLabel} from './components/ExampleLabel';
 import {Canvas3D, Bars3D, Drifters, PayoffRing, type Lane3D} from './components/Lanes3D';
+import {Coins3D} from './components/Coins3D';
 import {backOut, clamp, easeOut} from './components/anim';
 
 export const DAILY_SECONDS = 15;
 
 // ---------------- CONFIG (edit per day) ----------------
-const TOTAL = 47; // bar scale: comments that got a working link
 const CONFIG = {
   showExampleLabel: true,
-  hook: ['47 “LINK”', 'comments.', '[47 leads] logged.'],
-  chips: ['LINK', 'link pls 🙏', 'LINK', 'LINK 🔥', 'link?', 'LINK'],
+  hook: ['Stop cutting', '[ad spend.]', 'Test your price.'],
+  tag: {price: '$39.99', sticker: '+$5?', stickerAt: 0.3, noteAt: 1.2, note: 'same product · same ads'},
+  sub: ['one order · where the money goes', 'same order at $44.99 · fees scale with price'],
   rows: [
-    {label: 'LINK IN THE REPLY', value: 0.6, count: 0, result: '✗ 0', good: false, tag: '47 replies · none clickable'},
-    {label: 'DM BY HAND', value: 18, count: 18, result: '✗ 18', good: false, tag: 'sent hours later · then you gave up'},
-    {label: 'KEYWORD → AUTO-DM', value: 47, count: 47, result: '✓ 47', good: true, tag: '47 DMs in seconds · 47 leads logged'},
+    {label: 'Sale price', a: 39.99, b: 44.99, sign: '', good: true},
+    {label: 'Product + shipping', a: 12.70, b: 12.70, sign: '−', good: false},
+    {label: 'Fees + refunds', a: 2.66, b: 2.99, sign: '−', good: false},
+    {label: 'Other costs', a: 0.50, b: 0.50, sign: '−', good: false},
+    {label: 'Ads per order', a: 14.00, b: 14.00, sign: '−', good: false},
   ],
-  trackNote: 'working links sent · of 47 · example',
-  focusRow: 0, badge: 'COMMENT LINKS AREN’T TAPPABLE',
+  kept: {a: 10.13, b: 14.80},
+  badge: '+$4.67 PER ORDER · +46%',
   captions: [
-    {at: 2.4, text: '[3] ways to reply'}, {at: 5.0, text: 'Two [fail]'}, {at: 6.6, text: 'Can’t [tap] it'},
-    {at: 8.2, text: '[Hot] take:'}, {at: 10.2, text: 'Send it [privately]'},
+    {at: 2.4, text: 'One [$39.99] order'}, {at: 4.8, text: '[$10.13] left'}, {at: 5.6, text: 'Now add [$5]'},
+    {at: 7.2, text: '[+46%] per order'}, {at: 8.6, text: '[Hot] take:'}, {at: 10.6, text: 'Test the [price]'},
   ],
-  debate: 'A link in the comments\nis a [dead link.]',
-  payoff: {kicker: 'KEYWORD → AUTO-DM · EXAMPLE', value: '47/47', formula: 'every “LINK” comment got the link\nin a private DM', note: 'and every lead logged in your Sheet'},
-  flow: ['💬 LINK', '✉️ DM + link', '📋 lead logged'],
-  end: {line1: 'Skip the reply.', line2: 'DM the link.', product: 'Comment-to-DM Automation', pillSize: 38},
-  t: {bars: 2.7, barGap: 0.6, results: 5.0, resultGap: 0.35, focus: 6.6, debate: 8.2, payoff: 10.2, flow: 11.2, end: 12.6},
+  debate: 'Your price is easier\nto fix [than your CPA.]',
+  payoff: {kicker: '+$5 ON PRICE · EXAMPLE', value: '+46%', formula: 'profit per order $10.13 → $14.80\nsame as ads 33% cheaper ($14 → $9.33)', note: 'only if conversion holds · test it'},
+  end: {line1: 'Test the price', line2: 'before the ads.', product: 'Store Profit OS', pillSize: 46},
+  t: {rows: 2.4, vals: 2.7, valGap: 0.4, total: 4.8, flip: 5.6, focus: 7.2, debate: 8.6, payoff: 10.6, end: 12.5},
 };
 // --------------------------------------------------------
 
-const TOP = [630, 870, 1110]; const LANE_H = 220; const TRACK_X = 106; const TRACK_W = 828;
+const TOP = [540, 684, 828, 972, 1116]; const ROW_H = 130; const TRACK_X = 106; const TRACK_W = 828; const SCALE = 46;
+const money = (n: number) => '$' + n.toFixed(2);
 
-/** Hook visual: "LINK" comment chips popping in under the hook from frame 1 (first 3 already there). */
-const CommentChips: React.FC<{t: number}> = ({t}) => {
-  const out = clamp((t - 2.2) / 0.25); if (out >= 1) return null;
-  const pos = [[70, 478], [320, 492], [560, 474], [770, 500], [190, 552], [480, 548]];
+/** Hook visual: a price tag on screen from frame 1, "+$5?" sticker pops at 0.3 s, note at 1.2 s. 3D coin stack beside it. */
+const PriceTag: React.FC<{t: number}> = ({t}) => {
+  const out = clamp((t - 2.1) / 0.3); if (out >= 1) return null;
+  const s = CONFIG.tag; const st = backOut((t - s.stickerAt) / 0.25); const nt = t >= s.noteAt ? backOut((t - s.noteAt) / 0.3) : 0;
   return (
     <div style={{position: 'absolute', inset: 0, zIndex: 20, opacity: 1 - out}}>
-      {CONFIG.chips.map((c, k) => {
-        const born = k < 3 ? -1 : 0.25 + (k - 3) * 0.35; const p = k < 3 ? 1 : backOut((t - born) / 0.25); if (t < born) return null;
-        const [x, y] = pos[k];
-        return (
-          <div key={k} style={{position: 'absolute', left: x, top: y, display: 'flex', alignItems: 'center', gap: 12, background: C.white, color: C.bg,
-            borderRadius: 999, padding: '8px 22px 8px 8px', fontSize: 32, fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 12px 30px rgba(0,0,0,.5)',
-            transform: `scale(${0.6 + 0.4 * p}) rotate(${k % 2 ? 3 : -3}deg)`, opacity: clamp(p * 1.5)}}>
-            <div style={{width: 40, height: 40, borderRadius: '50%', background: ['#b5773f', '#5b7fd1', '#c94f7c', '#3f9e74', '#8a63c9', '#d08a2e'][k]}} />{c}
-          </div>);
-      })}
+      <div style={{position: 'absolute', left: 90, top: 640, width: 520, height: 300, borderRadius: 30, background: C.white, color: C.bg,
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 150, fontWeight: 900, letterSpacing: -6,
+        transform: `rotate(-4deg) scale(${1 + 0.03 * Math.sin(t * 4)})`, boxShadow: '0 30px 80px rgba(0,0,0,.6)'}}>
+        <div style={{position: 'absolute', left: 34, top: 34, width: 34, height: 34, borderRadius: '50%', background: C.bg}} />{s.price}</div>
+      {t >= s.stickerAt && <div style={{position: 'absolute', left: 430, top: 590, fontSize: 84, fontWeight: 900, color: C.white, background: C.red, borderRadius: 22,
+        padding: '8px 28px', transform: `rotate(8deg) scale(${0.4 + 0.6 * st})`, boxShadow: '0 0 70px rgba(229,56,59,.6)', whiteSpace: 'nowrap', zIndex: 30}}>{s.sticker}</div>}
+      {t >= s.noteAt && <div style={{position: 'absolute', left: 110, top: 1030, fontSize: 52, fontWeight: 900, color: C.bg, background: C.white, whiteSpace: 'nowrap',
+        borderRadius: 20, padding: '12px 30px', transform: `rotate(-3deg) scale(${nt})`, boxShadow: '0 20px 60px rgba(0,0,0,.6)', zIndex: 30}}>{s.note}</div>}
     </div>
   );
 };
 
 export const Daily: React.FC = () => {
   const frame = useCurrentFrame(); const {fps} = useVideoConfig(); const t = frame / fps; const T = CONFIG.t;
-  const focus = t >= T.focus && t < T.debate;
-  const zoom = focus ? 1 + 0.08 * easeOut((t - T.focus) / 0.35) : (t < 2.4 ? 1 + 0.04 * easeOut(t / 2.3) : 1);
+  const focus = t >= T.focus && t < T.debate; const flipped = t >= T.flip;
+  const zoom = focus ? 1 + 0.07 * easeOut((t - T.focus) / 0.35) : (t < 2.4 ? 1 + 0.04 * easeOut(t / 2.2) : 1);
   const out = t >= T.payoff ? easeOut((t - T.payoff) / 0.4) : 0;
-  const lanes3d: Lane3D[] = CONFIG.rows.map((r, i) => ({y: TOP[i] + LANE_H - 44, fromX: TRACK_X, maxW: TRACK_W, value: r.value, scaleMax: TOTAL,
-    startS: T.bars + i * T.barGap, resultS: T.results + i * T.resultGap, good: r.good}));
+  const lanes: Lane3D[] = CONFIG.rows.map((r, i) => {
+    const y = TOP[i] + ROW_H - 32;
+    return flipped
+      ? {y, fromX: TRACK_X, maxW: TRACK_W, value: r.b, scaleMax: SCALE, startS: T.flip + 0.05 + i * 0.08, resultS: T.flip + 0.6, good: r.good}
+      : {y, fromX: TRACK_X, maxW: TRACK_W, value: r.a, scaleMax: SCALE, startS: T.vals + i * T.valGap, resultS: T.total, good: r.good};
+  }).filter((l) => t >= l.startS);
+  const totalK = t >= T.total ? backOut((t - T.total) / 0.3) : 0;
+  const flipK = flipped ? clamp((t - T.flip) / 0.5) : 0;
+  const kept = flipped ? CONFIG.kept.a + (CONFIG.kept.b - CONFIG.kept.a) * easeOut((t - T.flip - 0.3) / 0.6) : CONFIG.kept.a;
   return (
     <AbsoluteFill style={{background: C.bg, fontFamily: FONT, color: C.white}}>
-      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: focus ? '540px 740px' : '540px 800px'}}>
+      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: focus ? '540px 1000px' : '540px 800px'}}>
         {CONFIG.showExampleLabel && <ExampleLabel dim={t >= T.debate && t < T.payoff} />}
-        <Hook lines={CONFIG.hook} size={96} top={135} />
-        <CommentChips t={t} />
+        <Hook lines={CONFIG.hook} size={112} top={130} />
+        <PriceTag t={t} />
+        {t < 2.5 && <Canvas3D zIndex={15}><Coins3D cx={830} baseY={1000} start={5} max={12} everyS={0.2} r={80} h={26} outS={2.1} /></Canvas3D>}
         <BeatCaption beats={CONFIG.captions} until={T.end} />
-        {CONFIG.rows.map((r, i) => {
-          const st = T.bars + i * T.barGap, rt = T.results + i * T.resultGap, p = easeOut((t - st) / 0.7), done = t >= rt;
-          const shake = done && !r.good ? Math.sin((t - rt) * 60) * 10 * (1 - clamp((t - rt) / 0.35)) : 0;
-          const dim = focus && i !== CONFIG.focusRow ? 0.35 : 1;
+        <div style={{position: 'absolute', left: 70, top: 465, width: 940, fontSize: 38, fontWeight: 600, color: flipped ? C.green : '#b9b0aa', zIndex: 20,
+          opacity: t >= T.rows && t < T.focus ? clamp((t - T.rows) / 0.2) : 0}}>{flipped ? CONFIG.sub[1] : CONFIG.sub[0]}</div>
+        {t >= T.rows && CONFIG.rows.map((r, i) => {
+          const inK = backOut((t - T.rows - i * 0.08) / 0.35); const vt = T.vals + i * T.valGap; const vp = easeOut((t - vt) / 0.45);
+          const changed = flipped && r.a !== r.b; const ck = changed ? backOut((t - T.flip - 0.05 - i * 0.08) / 0.3) : 1;
+          const v = flipped ? r.b : r.a; const shown = flipped ? v : v * clamp(vp);
+          const lit = t >= T.total; const col = !lit ? C.white : r.good ? C.green : C.red;
+          const dim = focus ? 0.35 : (t >= T.debate ? 0.25 : 1);
           return (
-            <div key={i} style={{position: 'absolute', left: 70, top: TOP[i], width: 900, height: LANE_H, borderRadius: 28, zIndex: 5,
-              background: done ? (r.good ? '#101a13' : '#1f1112') : C.panel, border: `3px solid ${done ? (r.good ? C.green : C.red) : C.line}`,
-              boxShadow: done && r.good ? `0 0 ${40 + 20 * Math.sin(t * 6)}px rgba(94,227,143,.45)` : 'none',
-              opacity: (1 - out) * dim, transform: `translateX(${shake}px) translateY(${out * 120}px)`}}>
-              <div style={{position: 'absolute', left: 36, top: 30, fontSize: 48, fontWeight: 900, letterSpacing: -1}}>{r.label}</div>
-              <div style={{position: 'absolute', right: 36, top: 28, fontSize: 50, fontWeight: 800, fontVariantNumeric: 'tabular-nums',
-                color: done ? (r.good ? C.green : C.red) : C.white}}>{done ? r.result : t >= st ? `${Math.round(r.count * clamp(p))}` : '—'}</div>
-              <div style={{position: 'absolute', left: 36, top: 100, fontSize: 32, fontWeight: 700, color: done ? '#cfc7c1' : C.muted}}>{done ? r.tag : CONFIG.trackNote}</div>
-              <div style={{position: 'absolute', left: 36, right: 36, bottom: 26, height: 36, borderRadius: 18, background: '#262120'}} />
-              <div style={{position: 'absolute', right: 30, bottom: 16, width: 6, height: 56, borderRadius: 3, background: C.white, opacity: 0.55}} />
+            <div key={i} style={{position: 'absolute', left: 70, top: TOP[i], width: 900, height: ROW_H, borderRadius: 24, zIndex: 5,
+              background: changed ? '#1d1a12' : C.panel, border: `3px solid ${changed ? '#f2c14e' : C.line}`,
+              opacity: (1 - out) * dim * clamp((t - T.rows - i * 0.08) / 0.15), transform: `translateX(${(1 - inK) * 160}px) translateY(${out * 120}px) rotateX(${flipK > 0 && flipK < 1 ? Math.sin(flipK * Math.PI) * 30 : 0}deg)`}}>
+              <div style={{position: 'absolute', left: 32, top: 14, fontSize: 44, fontWeight: 900, letterSpacing: -1}}>{r.label}</div>
+              <div style={{position: 'absolute', right: 32, top: 12, fontSize: 50, fontWeight: 900, fontVariantNumeric: 'tabular-nums', color: col,
+                transform: `scale(${ck})`, transformOrigin: 'right center'}}>{t >= vt ? `${r.sign}${money(shown)}` : '—'}</div>
+              <div style={{position: 'absolute', left: 36, right: 36, bottom: 16, height: 30, borderRadius: 15, background: '#262120'}} />
             </div>
           );
         })}
-        <Canvas3D zIndex={10} opacity={1 - out}>
+        <Canvas3D zIndex={10} opacity={(1 - out) * (focus ? 0.35 : 1)}>
           <Drifters />
-          <Bars3D lanes={lanes3d.filter((l) => t >= l.startS)} />
+          <Bars3D lanes={lanes} />
         </Canvas3D>
+        {t >= T.total && t < T.payoff && (
+          <div style={{position: 'absolute', left: 70, top: 1268, width: 900, height: 124, borderRadius: 28, zIndex: 25,
+            background: flipped ? C.green : C.white, color: C.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 66, fontWeight: 900, letterSpacing: -1.5,
+            transform: `scale(${0.7 + 0.3 * totalK})`, opacity: 1 - out, boxShadow: flipped ? `0 0 ${50 + 20 * Math.sin(t * 6)}px rgba(94,227,143,.5)` : 'none'}}>
+            <span>= <span style={{fontVariantNumeric: 'tabular-nums'}}>{money(kept)}</span> kept</span>
+          </div>
+        )}
         {focus && t >= T.focus + 0.15 && (
-          <div style={{position: 'absolute', left: 120, top: 548, zIndex: 30, fontSize: 44, fontWeight: 900, background: C.red, padding: '14px 26px', borderRadius: 16, whiteSpace: 'nowrap',
-            transform: `rotate(-3deg) scale(${backOut((t - T.focus - 0.15) / 0.25)})`, boxShadow: '0 0 50px rgba(229,56,59,.5)'}}>{CONFIG.badge}</div>
+          <div style={{position: 'absolute', left: 120, top: 1150, zIndex: 30, fontSize: 54, fontWeight: 900, background: C.red, padding: '14px 28px', borderRadius: 16, whiteSpace: 'nowrap',
+            transform: `rotate(-4deg) scale(${backOut((t - T.focus - 0.15) / 0.25)})`, boxShadow: '0 0 50px rgba(229,56,59,.5)', border: `5px solid ${C.white}`}}>{CONFIG.badge}</div>
         )}
         <CommentBubble text={CONFIG.debate} fromS={T.debate} toS={T.payoff} />
         {t >= T.payoff + 0.1 && t < T.end && (<>
-          <Canvas3D zIndex={25}><PayoffRing cx={540} cy={860} fromS={T.payoff + 0.1} toS={T.end} r={360} /></Canvas3D>
-          <div style={{position: 'absolute', left: 70, top: 540, width: 900, height: 640, borderRadius: 36, background: 'rgba(16,26,19,.86)', border: `4px solid ${C.green}`,
-            boxShadow: '0 0 80px rgba(94,227,143,.35)', textAlign: 'center', paddingTop: 50, zIndex: 30, opacity: clamp((t - T.payoff - 0.1) / 0.2), boxSizing: 'border-box',
+          <Canvas3D zIndex={25}><PayoffRing cx={540} cy={880} fromS={T.payoff + 0.1} toS={T.end} r={380} /></Canvas3D>
+          <div style={{position: 'absolute', left: 70, top: 560, width: 900, height: 660, borderRadius: 36, background: 'rgba(16,26,19,.88)', border: `4px solid ${C.green}`,
+            boxShadow: '0 0 80px rgba(94,227,143,.35)', textAlign: 'center', paddingTop: 56, zIndex: 30, opacity: clamp((t - T.payoff - 0.1) / 0.2), boxSizing: 'border-box',
             transform: `scale(${0.9 + 0.1 * backOut((t - T.payoff - 0.1) / 0.3)})`}}>
-            <div style={{fontSize: 40, fontWeight: 800, letterSpacing: 4, color: C.green}}>{CONFIG.payoff.kicker}</div>
-            <div style={{fontSize: 190, fontWeight: 900, letterSpacing: -5, color: C.green, lineHeight: 1, marginTop: 10}}>{CONFIG.payoff.value}</div>
-            <div style={{fontSize: 40, fontWeight: 700, color: '#cfc7c1', marginTop: 22, whiteSpace: 'pre-line', lineHeight: 1.3}}>{CONFIG.payoff.formula}</div>
-            {t >= T.flow && (
-              <div style={{display: 'flex', justifyContent: 'center', gap: 14, marginTop: 34}}>
-                {CONFIG.flow.map((f, k) => {
-                  const s = backOut((t - T.flow - k * 0.22) / 0.3); if (t < T.flow + k * 0.22) return null;
-                  return (<div key={k} style={{display: 'flex', alignItems: 'center', gap: 14}}>
-                    {k > 0 && <div style={{fontSize: 36, fontWeight: 900, color: C.green, opacity: clamp(s)}}>→</div>}
-                    <div style={{background: '#0a0909', border: `3px solid ${C.green}`, borderRadius: 999, padding: '12px 22px', fontSize: 30, fontWeight: 800,
-                      color: k === 2 ? C.bg : C.white, ...(k === 2 ? {background: C.green} : {}), transform: `scale(${s})`, whiteSpace: 'nowrap'}}>{f}</div>
-                  </div>);
-                })}
-              </div>
+            <div style={{fontSize: 42, fontWeight: 800, letterSpacing: 4, color: C.green}}>{CONFIG.payoff.kicker}</div>
+            <div style={{fontSize: 200, fontWeight: 900, letterSpacing: -6, color: C.green, lineHeight: 1, marginTop: 14}}>{CONFIG.payoff.value}</div>
+            <div style={{fontSize: 38, fontWeight: 700, color: '#cfc7c1', marginTop: 26, whiteSpace: 'pre-line', lineHeight: 1.35}}>{CONFIG.payoff.formula}</div>
+            {t >= T.payoff + 1.0 && (
+              <div style={{display: 'inline-block', marginTop: 30, background: '#0a0909', border: `3px solid ${C.white}`, borderRadius: 999, padding: '14px 34px',
+                fontSize: 36, fontWeight: 800, color: C.white, transform: `scale(${backOut((t - T.payoff - 1.0) / 0.3)})`}}>{CONFIG.payoff.note}</div>
             )}
           </div>
         </>)}
