@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['Same product.', '[+$5] on the price.'],
-  sub: 'One order, before and after · example',
+  title: ['3 creators. 3 codes.', 'Who gets [rebooked?]'],
+  sub: 'Creator deals judged by code orders · example',
   rows: [
-    {label: 'Sold at $39.99', value: '$10.13', note: '−$12.70 product+ship · −$2.66 fees · −$0.50 · −$14 ads', tone: 'mid'},
-    {label: 'Sold at $44.99', value: '$14.80', note: 'fees rise to $2.99 · every other cost the same', tone: 'good'},
-    {label: 'Same gain via ads', value: '−33%', note: 'your CPA would need to drop $14.00 → $9.33', tone: 'bad'},
-    {label: 'The catch', value: '', note: 'only if your conversion rate holds · test it', tone: 'mid'},
+    {label: 'Maya · $350 · 2 posts', value: 'REBOOK', note: '26 code orders · 3.07x ROAS', tone: 'good'},
+    {label: 'Jonny · $500 · 1 post', value: 'TEST AGAIN', note: '9 orders · 0.74x · one post is not a verdict: new hook', tone: 'mid'},
+    {label: 'Lena · $200 · 3 posts', value: 'DROP', note: '2 orders · 0.41x after three tries', tone: 'bad'},
+    {label: 'Follow-ups, overdue first', value: '', note: 'Jonny brief 3 days late → Maya rebook today → Lena next week', tone: 'mid'},
   ],
-  box: {kicker: 'PROFIT PER ORDER · EXAMPLE', value: '+46%', right: 'Test the price\nbefore you\ncut the ads.'},
-  footer: 'Store Profit OS · example figures',
+  box: {kicker: 'THE RULE · EXAMPLE', value: 'Codes win.', size: 100, right: 'Judge creators\nby orders,\nnot followers.'},
+  footer: 'Influencer & UGC Outreach CRM · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
@@ -37,7 +37,7 @@ export const Pin: React.FC = () => (
     })}
     <div style={{position: 'absolute', left: 60, top: 1015, width: 880, height: 240, borderRadius: 28, background: C.white, color: C.bg, padding: '34px 40px'}}>
       <div style={{fontSize: 34, fontWeight: 800, letterSpacing: 3, color: '#5c5552'}}>{PIN.box.kicker}</div>
-      <div style={{fontSize: 110, fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, color: '#c62f32'}}>{PIN.box.value}</div>
+      <div style={{fontSize: PIN.box.size ?? 110, fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, color: '#c62f32'}}>{PIN.box.value}</div>
       <div style={{position: 'absolute', right: 40, top: 70, fontSize: 34, fontWeight: 700, textAlign: 'right', color: '#5c5552', lineHeight: 1.3, whiteSpace: 'pre-line'}}>{PIN.box.right}</div>
     </div>
     <div style={{position: 'absolute', left: 60, right: 60, bottom: 60, borderTop: `2px solid ${C.line}`, paddingTop: 28, display: 'flex', alignItems: 'center', gap: 22}}>
