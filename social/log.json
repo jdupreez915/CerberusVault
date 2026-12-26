@@ -760,5 +760,19 @@
       "social/2026-12-25/cover.jpg",
       "social/2026-12-25/pin.jpg"
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "format": "A",
+    "product": "ad-creative-testing-system",
+    "hook": "Stop testing 10 new ads.",
+    "hook_type": "contrarian/myth-bust",
+    "debate_line": "Ten random ads isn’t a test. It’s a lottery.",
+    "trend_pattern": "Noob-vs-pro side-by-side versus comparison (@dropship, 11x) + split-screen contrast (@buildyourstoreapp, 9x) — vidIQ IG/TikTok outliers, last 30 days",
+    "files": [
+      "social/2026-12-26/video.mp4",
+      "social/2026-12-26/cover.jpg",
+      "social/2026-12-26/pin.jpg"
+    ]
   }
 ]

@@ -5,16 +5,16 @@ import {Logo} from './components/Logo';
 
 const PIN = {
   example: true,
-  title: ['3 creators. 3 codes.', 'Who gets [rebooked?]'],
-  sub: 'Creator deals judged by code orders · example',
+  title: ['Stop testing 10 new ads.', 'Change [one thing.]'],
+  sub: 'Same ad body, three new hooks · scored 0–100 · example',
   rows: [
-    {label: 'Maya · $350 · 2 posts', value: 'REBOOK', note: '26 code orders · 3.07x ROAS', tone: 'good'},
-    {label: 'Jonny · $500 · 1 post', value: 'TEST AGAIN', note: '9 orders · 0.74x · one post is not a verdict: new hook', tone: 'mid'},
-    {label: 'Lena · $200 · 3 posts', value: 'DROP', note: '2 orders · 0.41x after three tries', tone: 'bad'},
-    {label: 'Follow-ups, overdue first', value: '', note: 'Jonny brief 3 days late → Maya rebook today → Lena next week', tone: 'mid'},
+    {label: 'Hook A · same body', value: '41 · KILL', note: 'weak first second: scroll-past', tone: 'bad'},
+    {label: 'Hook B · same body', value: '58 · ITERATE', note: 'stops thumbs, loses them at the click', tone: 'mid'},
+    {label: 'Hook C · same body', value: '79 · SCALE', note: 'only the hook changed, so you know why it won', tone: 'good'},
+    {label: '10 brand-new ads', value: '52 · ???', note: 'everything changed at once: no lesson to keep', tone: 'mid'},
   ],
-  box: {kicker: 'THE RULE · EXAMPLE', value: 'Codes win.', size: 100, right: 'Judge creators\nby orders,\nnot followers.'},
-  footer: 'Influencer & UGC Outreach CRM · example figures',
+  box: {kicker: 'THE RULE · EXAMPLE', value: 'One change.', size: 92, right: 'One test.\nOne lesson\nyou keep.'},
+  footer: 'Ad Creative Testing System · example figures',
 };
 
 const red = (s: string) => s.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: C.red}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>);
